@@ -79,4 +79,14 @@ export const clientSites = [
     description:
       'A cinematic website for a wedding choreography studio, with dedicated pages for couple dances, grand entries and curated packages, plus films, reviews and an enquiry flow for destination celebrations.',
   },
+  {
+    id: 'registerbiztax',
+    name: 'RegisterBizTax',
+    category: 'Tax & CA',
+    host: 'registerbiztax.com',
+    url: 'https://registerbiztax.com/',
+    image: '/image/work/registerbiztax.jpg',
+    description:
+      'A chartered accountancy practice website with an interactive tax savings assessment, service pages for ITR filing, GST, incorporation and audit, tax calculators and a due-dates calendar.',
+  },
 ]
