@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
 import { brand } from '../config/brand'
 import { celebrationItems, celebrationOccasions } from '../data/offerings'
@@ -93,6 +94,38 @@ export default function Celebrations() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="px-section" aria-labelledby="casework-title">
+        <div className="px-wrap">
+          <div className="px-head">
+            <h2 id="casework-title">Work from this world</h2>
+            <p>We also build the websites behind wedding and entertainment businesses.</p>
+          </div>
+          <div className="px-casework">
+            <a className="px-casework-shot" href="https://sjentertainmentchoreography.com/" target="_blank" rel="noopener noreferrer">
+              <img
+                src="/image/work/thumbs/sj-entertainment-choreography.webp"
+                alt="Home page of SJ Entertainment Choreography"
+                loading="lazy"
+                width="800"
+                height="500"
+              />
+            </a>
+            <div className="px-casework-text">
+              <h3>SJ Entertainment Choreography</h3>
+              <p>
+                A cinematic website for wedding choreographers Sajid &amp; Joya, with separate pages
+                for couple dances, grand entries and curated packages, a film showcase of past
+                celebrations, and an enquiry flow built for destination weddings.
+              </p>
+              <p className="px-casework-links">
+                <Link className="px-link" to="/work/sj-entertainment-choreography">Read the case study</Link>
+                <a className="px-link" href="https://sjentertainmentchoreography.com/" target="_blank" rel="noopener noreferrer">Visit the live site</a>
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

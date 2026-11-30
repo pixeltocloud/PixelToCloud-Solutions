@@ -68,5 +68,15 @@ export const clientSites = [
     image: '/image/work/ajay-choudhary-chemistry.jpg',
     description:
       'A teaching website for a chemistry educator, with subjects, a notice board, study materials and question papers for students and parents.',
+  },,
+  {
+    id: 'sj-entertainment-choreography',
+    name: 'SJ Entertainment Choreography',
+    category: 'Weddings & Events',
+    host: 'sjentertainmentchoreography.com',
+    url: 'https://sjentertainmentchoreography.com/',
+    image: '/image/work/sj-entertainment.jpg',
+    description:
+      'A cinematic website for a wedding choreography studio, with dedicated pages for couple dances, grand entries and curated packages, plus films, reviews and an enquiry flow for destination celebrations.',
   },
 ]

@@ -403,6 +403,38 @@ export const portfolioStudies = [
     mockup: { url: 'Security shop', kpis: [], footer: 'Client work' },
     quote: null,
   },
+  {
+    slug: 'sj-entertainment-choreography',
+    title: 'SJ Entertainment Choreography — wedding choreography studio',
+    shortTitle: 'SJ Entertainment',
+    tag: 'Weddings & Events',
+    client: 'Sajid & Joya',
+    organization: 'SJ Entertainment Choreography',
+    industry: 'Weddings & Entertainment',
+    systemType: 'Cinematic brand website',
+    timeline: 'Live in production',
+    liveUrl: 'https://sjentertainmentchoreography.com/',
+    listed: true,
+    featured: true,
+    techStack: ['Cinematic Hero Video', 'Dedicated Service Pages', 'Film & Reel Showcase', 'Mobile-First UI'],
+    features: [
+      'Separate pages for couple dances, grand entries and curated packages',
+      'Showreel and film gallery for past celebrations',
+      'Google reviews and venue credits on the page',
+      'Enquiry flow built for destination weddings',
+    ],
+    challenge:
+      'Couples choose a choreographer by feeling, not a list of services. The studio needed its films and stage work to carry that feeling before anyone picks up the phone.',
+    built:
+      'A cinematic website for Sajid & Joya with a full-screen film hero, three dedicated celebration pages, a showcase of past weddings, client reviews, and links to their Instagram, YouTube and Spotify playlist.',
+    outcome:
+      'Live at sjentertainmentchoreography.com. Couples can explore the work and send a celebration enquiry from any page.',
+    accent: '#7a1c36',
+    coverImage: '/image/work/portal.svg',
+    visual: { type: 'portal', primary: '#7a1c36', secondary: '#f0a202' },
+    mockup: { url: 'sjentertainmentchoreography.com', kpis: [], footer: 'Live at sjentertainmentchoreography.com' },
+    quote: null,
+  },
 ]
 
 export const clientStrip = [
@@ -415,6 +447,7 @@ export const clientStrip = [
   { name: 'Dr. Geetanand Rao' },
   { name: 'RegisterBizTax' },
   { name: 'AKNS CCTV Hub' },
+  { name: 'SJ Entertainment Choreography' },
   { name: 'Makhan Carpenter' },
   { name: 'Chemistry classes' },
   { name: 'Parcel tracker' },

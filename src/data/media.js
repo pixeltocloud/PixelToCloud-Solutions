@@ -61,6 +61,7 @@ const studyPhotos = {
   'pharmaos': { src: '/image/work/pharmaos.jpg', alt: 'PharmaOS today screen with sales, money to collect and expiry watch' },
   'accreditos': { src: '/image/work/accreditos.jpg', alt: 'AccreditOS overview for a sample college with evidence readiness and tasks' },
   'growthos': { src: '/image/work/growthos.jpg', alt: 'GrowthOS calendar with an approved post ready to publish' },
+  'sj-entertainment-choreography': { src: '/image/work/sj-entertainment.jpg', alt: 'Home page of SJ Entertainment Choreography' },
   'ajay-choudhary-chemistry': { src: '/image/work/ajay-choudhary-chemistry.jpg', alt: 'Home page of Ajay Choudhary chemistry classes' },
   'dr-geetanand-rao': {
     src: '/image/work/dr-geetanand-rao.jpg?v=3',
