@@ -33,7 +33,7 @@ export const contact = {
   email: 'contact@pixeltocloud.com',
   emailAlt: 'pixeltocloud@gmail.com',
   whatsapp: '+918219352124',
-  whatsappPrimary: '+918629008768',
+  whatsappPrimary: '+918219352124',
   whatsappLink:
     'https://wa.me/918219352124?text=Hi%20PixelToCloud,%20I%20visited%20pixeltocloud.com%20and%20would%20like%20to%20discuss%20a%20website%20project.',
   appointmentLink:
@@ -41,7 +41,7 @@ export const contact = {
   // Web3Forms delivers website enquiries to pixeltocloud@gmail.com. The access key is public by design.
   formEndpoint: 'https://api.web3forms.com/submit',
   formAccessKey: 'e0f041cc-52ae-4663-a436-6cf5e0f3b413',
-  phones: ['+918629008768', '+918219352124', '+919928196424'],
+  phones: ['+918219352124', '+918629008768', '+919928196424'],
   siteUrl: 'https://pixeltocloud.com',
   connectUrl: 'https://pixeltocloud.com/connect',
   location: 'Gurugram, Haryana & Alwar, Rajasthan',
