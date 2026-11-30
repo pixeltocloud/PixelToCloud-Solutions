@@ -9,7 +9,7 @@ import SoftwareList from '../components/site/SoftwareList'
 import { findPlace } from '../data/places'
 import { ContactBand, CurrencyToggle, Price, WhatsAppIcon, whatsappHref } from '../components/site/px'
 
-const featuredWork = ['dr-archit-joshi', 'shridaa-arts', 'dr-janki-choudhary']
+const featuredWork = ['sj-entertainment-choreography', 'shridaa-arts', 'dr-archit-joshi']
   .map((id) => clientSites.find((site) => site.id === id))
   .filter(Boolean)
 
@@ -70,7 +70,7 @@ export default function Home() {
           <div className="px-head-row">
             <div className="px-head">
               <h2 id="work-title">Recent websites</h2>
-              <p>Live sites we built for doctors and makers. Open any of them on your phone.</p>
+              <p>Live sites we built for wedding choreographers, makers and doctors. Open any of them on your phone.</p>
             </div>
             <Link className="px-link" to="/work">All our work</Link>
           </div>

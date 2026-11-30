@@ -68,7 +68,7 @@ export const clientSites = [
     image: '/image/work/ajay-choudhary-chemistry.jpg',
     description:
       'A teaching website for a chemistry educator, with subjects, a notice board, study materials and question papers for students and parents.',
-  },,
+  },
   {
     id: 'sj-entertainment-choreography',
     name: 'SJ Entertainment Choreography',
