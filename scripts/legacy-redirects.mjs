@@ -30,6 +30,35 @@ export const LEGACY_REDIRECTS = {
   'work/nebula-3d.html': '/work/nebula-3d/',
   'work/nexure-saas.html': '/work/',
   'work/saini-handicrafts.html': '/work/saini-handicrafts/',
+
+  // Folder-style pages from earlier versions of the site. They were in older sitemaps, so
+  // Google still checks them and reports "Not found (404)". Each gets the closest current page.
+  'serve/index.html': '/industries/',
+  'serve/ai-automation/index.html': '/services/ai-automation/',
+  'serve/b2b-saas/index.html': '/industries/saas/',
+  'serve/cloud-it/index.html': '/services/cloud-devops/',
+  'serve/ecommerce/index.html': '/services/ecommerce/',
+  'serve/fintech/index.html': '/industries/professional-services/',
+  'serve/growth-marketing/index.html': '/services/digital-marketing/',
+  'serve/healthcare/index.html': '/industries/healthcare/',
+  'serve/real-estate/index.html': '/industries/real-estate/',
+  'serve/web3/index.html': '/industries/',
+  'services/api-integrations/index.html': '/services/web-applications/',
+  'services/brand-identity/index.html': '/services/branding/',
+  'services/conversion-rate-optimization/index.html': '/services/digital-marketing/',
+  'services/custom-software/index.html': '/services/web-applications/',
+  'services/growth-funnels/index.html': '/services/ai-marketing-automation/',
+  'services/maintenance-support/index.html': '/services/cloud-devops/',
+  'services/ui-ux-design/index.html': '/services/web-development/',
+  'services/web-migration/index.html': '/services/web-development/',
+  'work/aura-apex-capital/index.html': '/work/',
+  'work/chemistry-classes/index.html': '/work/ajay-choudhary-chemistry/',
+  'work/lumina/index.html': '/work/',
+  'work/lumina-salon/index.html': '/work/',
+  'logos/index.html': '/',
+  'logos/apple-google-edition/index.html': '/',
+  'logos/big-tech-edition/index.html': '/',
+  'logos/pixel-bite-refined/index.html': '/',
 }
 
 function page(target) {
