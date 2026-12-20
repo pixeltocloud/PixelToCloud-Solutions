@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { preview } from 'vite'
+import puppeteer from 'puppeteer-core'
+import { Launcher } from 'chrome-launcher'
+
+const urls = [...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)]
+for (const [, url] of urls) {
+  const file = '.' + new URL(url).pathname.replace(/\/$/, '') + '/index.html'
+  assert.match(fs.readFileSync(file, 'utf8'), /<h1[ >]/, file)
+}
+console.log('Static headings checked', urls.length)
+const server = await preview({preview: {host: '127.0.0.1', port: 0}})
+const base = server.resolvedUrls.local[0]
+let browser
+try {
+  browser = await puppeteer.launch({executablePath: Launcher.getInstallations()[0], headless: true})
+  const p = await browser.newPage()
+  p.setDefaultTimeout(6000)
+  const errors = []
+  p.on('pageerror', e => errors.push(e.message))
+  let calls = 0
+  await p.setRequestInterception(true)
+  p.on('request', r => {
+    if (r.url().startsWith(base) || r.url().startsWith('data:')) return r.continue()
+    if (r.url().startsWith('https://api.web3forms.com/')) {
+      if (r.method() === 'POST') calls++
+      return r.respond({headers: {'access-control-allow-origin':'*','access-control-allow-headers':'content-type'}, contentType:'application/json',body:JSON.stringify({success:calls > 1})})
+    }
+    return r.abort()
+  })
+  // Exercise the public analytics handlers with all external connections blocked.
+  await p.evaluateOnNewDocument(() => {
+    Object.defineProperty(navigator,'webdriver',{get:()=>false})
+    window.events = []
+    window.addEventListener('load', () => {
+      window.gtag = (...args) => window.events.push(args)
+    })
+  })
+  const open = async route => {
+    await p.goto(base + route)
+    await p.waitForSelector('main h1')
+    await p.evaluate(()=>document.fonts.ready)
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth > innerWidth + 1),false,route+' overflow')
+  }
+  for (const width of [360, 768, 1366]) {
+    await p.setViewport({width,height:850})
+    for (const route of ['', 'clinics/', 'manufacturers/', 'ca-firms/', 'locations/alwar/', 'pricing/', 'contact/', 'start-project/', 'work/', 'celebrations/']) {
+      await open(route)
+      if (!route) {
+        const links = await p.$$eval('main a[href^="/"]', els=>els.map(a=>a.pathname))
+        for (const link of links) assert.ok(fs.existsSync('.'+link.replace(/\/$/,'')+'/index.html'),link)
+        assert.equal(await p.$$eval('.px-work img',async imgs=>{
+          await Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))
+          return imgs.length
+        }),6)
+        await p.click('.px-hero a[href="#google-check"]')
+        await p.waitForFunction(()=>document.querySelector('#google-check').getBoundingClientRect().top < 160)
+      }
+    }
+    console.log('Layout and navigation passed',width)
+  }
+  await open('')
+  await p.evaluate(()=>{window.gtag=(...args)=>window.events.push(args)})
+  await p.click('.px-hero a[href="#google-check"]')
+  const button = '#google-check button[type=submit]'
+  await p.click(button)
+  assert.equal(calls,0)
+  for(const [name,value] of Object.entries({business:'Example',city:'Test',name:'Sample',phone:'abcd'})) await p.type('#google-check [name='+name+']',value)
+  await p.click('#google-check [name=consent]')
+  await p.click(button)
+  await p.waitForSelector('#google-check .is-error')
+  assert.equal(calls,0)
+  await p.focus('#google-check [name=phone]')
+  await p.keyboard.press('Home')
+  await p.keyboard.down('Shift')
+  await p.keyboard.press('End')
+  await p.keyboard.up('Shift')
+  await p.type('#google-check [name=phone]','1234567890')
+  await p.$eval(button, el=>el.click())
+  await p.waitForFunction(()=>document.querySelector('#google-check').innerText.includes('could not be sent')).catch(async e=>{
+    console.log(calls, errors, await p.$eval('#google-check', el=>el.innerText))
+    throw e
+  })
+  assert.equal(calls,1)
+  assert.equal(await p.evaluate(()=>window.events.some(e=>e[1]==='generate_lead')),false)
+  await p.$eval(button, el=>el.click())
+  await p.waitForFunction(()=>document.querySelector('#google-check').innerText.includes('Thank you'))
+  assert.equal(calls,2)
+  const events = await p.evaluate(()=>window.events)
+  assert.equal(events.filter(e=>e[1]==='generate_lead').length,1)
+  assert.ok(events.some(e=>e[1]==='contact_click'))
+  assert.ok(!JSON.stringify(events).includes('1234567890'))
+  await p.evaluate(()=>localStorage.setItem('ptc-analytics','off'))
+  await p.click('.px-hero a[href="#google-check"]')
+  assert.equal(await p.evaluate(()=>window.events.length),events.length)
+  assert.deepEqual(errors,[])
+  console.log('Validation, rejection, retry, success, tracking and opt-out passed')
+} finally {
+  await browser?.close()
+  await server.close()
+}

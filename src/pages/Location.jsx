@@ -112,6 +112,7 @@ export default function Location() {
               <WhatsAppIcon /> Get a quote on WhatsApp
             </a>
             <Link className="px-btn px-btn-line" to="/pricing">See prices</Link>
+            {place.type !== 'country' && <Link className="px-link" to="/#google-check">Free Google check for your business in {place.name}</Link>}
           </div>
         </div>
       </section>

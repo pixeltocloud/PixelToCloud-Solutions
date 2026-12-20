@@ -644,6 +644,29 @@ h1, h2, h3, h4 {
 
 .px-work figcaption {
   padding-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+.px-work figcaption p {
+  margin: 12px 0;
+  color: var(--px-ink-2);
+  line-height: 1.6;
+}
+
+.px-work figcaption .px-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 16px;
+}
+
+#google-check {
+  scroll-margin-top: 100px;
+}
+
+.px-section#google-check .contact-form {
+  min-width: 0;
+  width: 100%;
 }
 
 .px-work figcaption strong {

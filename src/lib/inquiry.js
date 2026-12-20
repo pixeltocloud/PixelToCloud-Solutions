@@ -34,4 +34,7 @@ export async function submitInquiry(fields) {
   if (!response.ok || !result || result.success !== true) {
     throw new Error(result?.message || 'Submission failed')
   }
+  const type = fields.requestType === 'Free Google check' ? 'google_check'
+    : window.location.pathname.startsWith('/start-project') ? 'project' : 'contact'
+  window.dispatchEvent(new CustomEvent('ptc:lead', { detail: type }))
 }

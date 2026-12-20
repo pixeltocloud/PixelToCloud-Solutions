@@ -18,6 +18,26 @@ const PRIVATE_PATH = /^\/(dashboard|account|auth|login)(\/|$)/
 
 let gaLoaded = false
 
+function recordContact(event) {
+  if (optedOut() || PRIVATE_PATH.test(window.location.pathname)) return
+  const link = event.target.closest?.('a[href]')
+  if (!link) return
+  const method = link.hostname === 'wa.me' ? 'whatsapp'
+    : link.protocol === 'tel:' ? 'phone'
+    : link.protocol === 'mailto:' ? 'email'
+    : link.hash === '#google-check' ? 'free_check'
+    : null
+  if (method) window.gtag?.('event', 'contact_click', { method, page_path: window.location.pathname })
+}
+
+function recordLead(event) {
+  if (optedOut() || PRIVATE_PATH.test(window.location.pathname)) return
+  window.gtag?.('event', 'generate_lead', {
+    form_type: event.detail,
+    page_path: window.location.pathname,
+  })
+}
+
 function loadGoogleAnalytics(id) {
   if (gaLoaded) return
   gaLoaded = true
@@ -38,9 +58,9 @@ export default function Analytics() {
   const location = useLocation()
 
   useEffect(() => {
-    if (optedOut()) return undefined
+    if (optedOut() || PRIVATE_PATH.test(location.pathname)) return undefined
 
-    if (GA_MEASUREMENT_ID && !PRIVATE_PATH.test(location.pathname)) {
+    if (GA_MEASUREMENT_ID) {
       loadGoogleAnalytics(GA_MEASUREMENT_ID)
     }
 
@@ -61,6 +81,15 @@ export default function Analytics() {
 
     return undefined
   }, [location.pathname])
+
+  useEffect(() => {
+    document.addEventListener('click', recordContact, true)
+    window.addEventListener('ptc:lead', recordLead)
+    return () => {
+      document.removeEventListener('click', recordContact, true)
+      window.removeEventListener('ptc:lead', recordLead)
+    }
+  }, [])
 
   return null
 }

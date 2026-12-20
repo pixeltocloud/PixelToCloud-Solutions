@@ -14,7 +14,7 @@ function Caret() {
 
 const pages = [
   { to: '/pricing', label: 'Pricing' },
-  { to: '/celebrations', label: 'Celebrations' },
+  { to: '/#google-check', label: 'Free Google check' },
   { to: '/work', label: 'Our work' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },

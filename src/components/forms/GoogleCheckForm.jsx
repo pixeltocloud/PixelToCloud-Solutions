@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { submitInquiry } from '../../lib/inquiry'
 import FormSuccess from './FormSuccess'
 import { contact } from '../../data/founders'
@@ -26,6 +27,13 @@ export default function GoogleCheckForm({
     setStatus('loading')
     setMessage('')
     const business = String(data.get('business') || '').trim()
+    const phone = String(data.get('phone') || '').trim()
+    if (!business || !data.get('city').trim() || !data.get('name').trim() ||
+        !/^\+?[\d ().-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, ''))) {
+      setStatus('error')
+      setMessage('Enter your business, city, name and a phone number with 7 to 15 digits.')
+      return
+    }
     try {
       await submitInquiry({
         _subject: `Google check request: ${business}`,
@@ -34,7 +42,7 @@ export default function GoogleCheckForm({
         business,
         city: data.get('city'),
         name: data.get('name'),
-        phone: data.get('phone'),
+        phone,
         email: data.get('email') || '',
         consent: data.get('consent') ? 'Yes' : 'No',
       })
@@ -90,6 +98,7 @@ export default function GoogleCheckForm({
         <input type="checkbox" name="consent" required />
         <span>You may contact me about this check by phone, WhatsApp or email.</span>
       </label>
+      <p><Link className="px-link" to="/privacy">How we use your details</Link></p>
       <div className="contact-form-actions">
         <button className="ag-btn ag-btn-solid contact-submit" type="submit" disabled={status === 'loading'}>
           {status === 'loading' ? 'Sending…' : 'Get my free Google check →'}

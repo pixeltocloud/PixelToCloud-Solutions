@@ -4,7 +4,7 @@ import { brand } from '../config/brand'
 import { clientSites } from '../data/clientSites'
 import { testimonials } from '../data/testimonials'
 import { packages } from '../data/pricing'
-import { celebrationItems, needs, serviceGroups } from '../data/offerings'
+import GoogleCheckForm from '../components/forms/GoogleCheckForm'
 import SoftwareList from '../components/site/SoftwareList'
 import { findPlace } from '../data/places'
 import { ContactBand, CurrencyToggle, Price, WhatsAppIcon, whatsappHref } from '../components/site/px'
@@ -12,6 +12,14 @@ import { ContactBand, CurrencyToggle, Price, WhatsAppIcon, whatsappHref } from '
 const featuredWork = ['sj-entertainment-choreography', 'shridaa-arts', 'dr-archit-joshi']
   .map((id) => clientSites.find((site) => site.id === id))
   .filter(Boolean)
+
+const paths = [
+  ['Get found on Google', '/services/google-business-profile'],
+  ['Build a website or online store', '/services/web-development'],
+  ['Automate WhatsApp replies', '/services/whatsapp-automation'],
+  ['Replace spreadsheets with software', '/services/web-applications'],
+  ['Explore recent projects', '/work'],
+]
 
 const steps = [
   { title: 'Tell us what you need', text: 'A WhatsApp message or a 15-minute call. We ask about your business, not about technology.' },
@@ -26,27 +34,27 @@ export default function Home() {
     <>
       <Seo
         title={`${brand.name}: websites, software, WhatsApp automation and marketing`}
-        description="PixelToCloud builds websites, custom software, WhatsApp automation, Google profiles, social media and design for businesses in India and worldwide. Websites from ₹9,999."
+        description="PixelToCloud builds websites from ₹9,999, WhatsApp automation and custom software in Alwar, Rajasthan. Explore client projects and request a free Google check."
         path="/"
       />
 
       <section className="px-hero">
         <div className="px-wrap px-hero-grid">
           <div>
-            <h1>Everything your business needs online, from one team.</h1>
+            <h1>Websites and software for growing businesses.</h1>
             <p className="px-hero-lede">
-              We build websites and software, set up WhatsApp and Google so customers reach you,
-              and handle your social media and design. Clear prices, written quotes and one team to call.
+              From our studio in Alwar, we help customers find you on Google, reach you on WhatsApp and book your services. We also build software for orders, billing and stock.
             </p>
             <div className="px-actions">
+              <a className="px-btn px-btn-primary" href="#google-check">Get a free Google check</a>
               <a className="px-btn px-btn-whatsapp" href={whatsappHref('Hi PixelToCloud, I would like a quote for my business.')} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon /> Get a quote on WhatsApp
               </a>
-              <Link className="px-btn px-btn-line" to="/pricing">See prices</Link>
+
             </div>
             <ul className="px-facts">
-              <li>Websites from ₹9,999</li>
-              <li>Launch in 7 days or your money back</li>
+              <li><Link className="px-link" to="/pricing">Websites from ₹9,999</Link></li>
+              <li>Fixed-scope websites launch within 7 days of content readiness or your payment is returned. <Link className="px-link" to="/faq">See details</Link></li>
               <li>You own the website and the domain</li>
             </ul>
           </div>
@@ -54,9 +62,9 @@ export default function Home() {
           <nav className="px-needs" aria-labelledby="needs-title">
             <h2 id="needs-title">What do you need help with?</h2>
             <ul>
-              {needs.map((need) => (
-                <li key={need.text}>
-                  <Link to={need.to}><span>{need.text}</span><span>See how</span></Link>
+              {paths.map(([label, to]) => (
+                <li key={label}>
+                  <Link to={to}><span>{label}</span><span>See how</span></Link>
                 </li>
               ))}
             </ul>
@@ -81,11 +89,14 @@ export default function Home() {
                   <div className="px-work-shot">
                     <img src={`/image/work/thumbs/${site.id}.webp`} alt={`Home page of ${site.name}`} loading="lazy" width="800" height="500" />
                   </div>
-                  <figcaption>
+                </a>
+                <figcaption>
                     <strong>{site.name}</strong>
                     <span>{site.host}</span>
-                  </figcaption>
-                </a>
+                  <p>{site.description}</p>
+                  <Link className="px-link" to={`/work/${site.id}`}>View project</Link>
+                  <a className="px-link" target="_blank" rel="noopener noreferrer" href={whatsappHref(`Hi PixelToCloud, I would like a website similar to ${site.name}. Can we discuss a quote?`)}>Request a similar site</a>
+                </figcaption>
               </figure>
             ))}
           </div>
@@ -105,34 +116,30 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-section is-mist" aria-labelledby="services-title">
+      <section id="google-check" className="px-section is-mist" aria-labelledby="check-title">
+        <div className="px-wrap px-hero-grid">
+          <div className="px-head">
+            <h2 id="check-title">Can customers find you on Google?</h2>
+            <p>Get a free one-page review of your local search presence, nearby competitors and the steps customers take to contact you. We’ll send it within one working day.</p>
+            <p>Prefer to chat? <a className="px-link" href={whatsappHref('Hi PixelToCloud, I would like the free Google check for my business.')} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></p>
+          </div>
+          <GoogleCheckForm />
+        </div>
+      </section>
+      <section className="px-section is-tight" aria-labelledby="services-title">
         <div className="px-wrap">
           <div className="px-head-row">
-            <div className="px-head">
-              <h2 id="services-title">What we do</h2>
-              <p>Pick one service or let us handle all of it. Every price below is a starting price for a typical small business.</p>
-            </div>
-            <CurrencyToggle />
+            <h2 id="services-title">Explore your industry</h2>
+            <Link className="px-link" to="/services">All services</Link>
           </div>
-          <div className="px-groups">
-            {serviceGroups.map((group) => (
-              <div className="px-group" key={group.id}>
-                <h3>{group.title}</h3>
-                <p>{group.text}</p>
-                <ul className="px-rows">
-                  {group.items.map((item) => (
-                    <li key={item.slug}>
-                      <Link to={`/services/${item.slug}`}>
-                        <strong>{item.name}</strong>
-                        <Price amount={item.from} unit={item.unit} />
-                        <span className="px-row-line">{item.line}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <ul className="px-occasions px-near">
+            <li><Link to="/clinics">Clinic appointments</Link></li>
+            <li><Link to="/manufacturers">Manufacturing enquiries</Link></li>
+            <li><Link to="/ca-firms">CA client onboarding</Link></li>
+            <li><Link to="/schools">School admissions</Link></li>
+            <li><Link to="/shops">Retail sales</Link></li>
+            <li><Link to="/restaurants">Restaurant menus</Link></li>
+          </ul>
         </div>
       </section>
 
@@ -141,9 +148,9 @@ export default function Home() {
           <div className="px-head-row">
             <div className="px-head">
               <h2 id="plans-title">Website packages</h2>
-              <p>Fixed prices for the most common website. Monthly plans for Google, social media and WhatsApp are on the pricing page.</p>
+              <p>Compare one-time costs and what each website includes. Custom software follows a separate quote and schedule.</p>
             </div>
-            <Link className="px-link" to="/pricing">All prices</Link>
+            <Link className="px-link" to="/pricing">All prices</Link><CurrencyToggle />
           </div>
           <div className="px-plans">
             {packages.map((plan) => (
@@ -183,29 +190,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-section px-celebrate-band" aria-labelledby="celebrate-title">
-        <div className="px-wrap px-celebrate-grid">
-          <div>
-            <div className="px-head">
-              <h2 id="celebrate-title">Invitations and videos for your celebrations</h2>
-              <p>Wedding cards, video invites, event websites and festival greetings, designed by the same team and delivered on WhatsApp.</p>
-            </div>
-            <ul className="px-celebrate-list">
-              {celebrationItems.slice(0, 4).map((item) => (
-                <li key={item.id}><span>{item.name}</span><Price amount={item.from} /></li>
-              ))}
-            </ul>
-            <Link className="px-btn px-btn-light" to="/celebrations">See celebration designs</Link>
-          </div>
-          <div className="px-invite" aria-hidden="true">
-            <div className="px-invite-inner">
-              <p className="px-invite-small">Together with their families</p>
-              <p className="px-invite-names">Aarav<span className="px-invite-amp">and</span>Meera</p>
-              <div className="px-invite-rule" />
-              <p className="px-invite-date">Saturday, 14 February</p>
-              <p className="px-invite-place">Shalimar Gardens, Alwar</p>
-            </div>
-          </div>
+      <section className="px-section is-tight">
+        <div className="px-wrap px-head">
+          <h2>Support after launch</h2>
+          <p>Keep your site updated with hosting, backups and small edits. Compare monthly care, social media and Google profile services.</p>
+          <Link className="px-link" to="/pricing">Compare monthly plans</Link>
         </div>
       </section>
 

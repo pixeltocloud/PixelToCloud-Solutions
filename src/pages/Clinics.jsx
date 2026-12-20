@@ -18,12 +18,12 @@ const checkLink = `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}?text=${e
 
 const included = [
   { title: 'Found on Google', text: 'Clear doctor and treatment pages, a complete Google Business Profile, and local search basics for searches like "dentist near me".' },
-  { title: 'Quoted by AI assistants', text: 'Plain-language answers, FAQs and structured data that ChatGPT, Gemini and Google AI answers can read and cite.' },
+  { title: 'Clear treatment information', text: 'Plain-language answers and structured pages help patients understand the care you offer.' },
   { title: 'Appointments without phone tag', text: 'An appointment request form with a WhatsApp confirmation, plus call and map buttons that work on any phone.' },
   { title: 'AI automation', text: 'A WhatsApp assistant that answers common patient questions, books appointments and sends visit reminders automatically.' },
   { title: 'More reviews', text: 'A review-request QR card for the front desk and a short link to send after each visit.' },
   { title: 'Patient data handled with care', text: 'Consent checkbox and privacy notice on every form, ahead of India’s data protection rules.' },
-  { title: 'Yours to keep', text: 'You own the domain and the code. Launch within 7 days or your money back.' },
+  { title: 'Yours to keep', text: 'You own the domain and the code. The seven-day guarantee applies to fixed-scope websites once content is ready.' },
 ]
 
 const steps = [
@@ -37,17 +37,17 @@ export default function Clinics() {
     <div className="ag ag-page clinics-page">
       <Seo
         title={`Websites for clinics and doctors | ${brand.name}`}
-        description="Clinic websites that get doctors found on Google and in AI answers, with WhatsApp appointment requests. Launch in 7 days. Offices in Gurugram and Alwar."
+        description="Clinic websites with treatment information, maps and WhatsApp appointment requests. Request a free Google visibility check for your practice."
         path="/clinics"
       />
 
       <section className="ag-hero" aria-labelledby="clinics-title">
         <div className="ag-wrap">
           <p className="ag-eye">For clinics and doctors</p>
-          <h1 id="clinics-title">Get your clinic found on Google and in AI answers.</h1>
+          <h1 id="clinics-title">Help patients find your clinic and request an appointment.</h1>
           <p className="ag-lead">
-            We build clinic websites that patients find, trust and book from. Our doctor sites for
-            Dr. Archit Joshi and Dr. Neeraj Rathee appear at the top of Google and in ChatGPT and Gemini answers.
+            Show patients what you treat, when you are available and how to reach you.
+            Explore our work for Dr. Archit Joshi and Dr. Neeraj Rathee below.
           </p>
           <div className="ag-actions">
             <a className="ag-btn ag-btn-light" href="#google-check">Get a free Google check</a>

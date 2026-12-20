@@ -50,7 +50,7 @@ export default function PricingTable({ names = {}, ctaHref = '/contact#project-i
       </ul>
       <p className="pricing-note">
         {carePlan.text} {formatPrice(carePlan.price[currency], currency)} a month.
-        {' '}Launch within 7 days or your money back. You own the code and the domain.
+        {' '}For fixed-scope websites, the 7-day money-back guarantee starts when your content is ready. You own the code and domain.
         {currency === 'INR' ? ' Prices exclude GST if applicable.' : ' Paid by card or bank transfer.'}
       </p>
     </div>

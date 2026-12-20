@@ -34,7 +34,7 @@ if (!puppeteer || !chromePath) {
 const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf-8')
 const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)]
   .map((m) => m[1] || '/')
-  .filter((p) => p !== '/connect')
+  .filter((p) => p.replace(/\/$/, '') !== '/connect')
 
 const server = spawn(process.execPath, [path.join(rootDir, 'node_modules/vite/bin/vite.js'), 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
   cwd: rootDir,
