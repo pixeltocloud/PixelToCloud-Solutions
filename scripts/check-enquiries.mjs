@@ -31,12 +31,17 @@ try {
   const errors = []
   p.on('pageerror', e => errors.push(e.message))
   let calls = 0
+  const references = []
   await p.setRequestInterception(true)
   p.on('request', r => {
     if (r.url().startsWith(base) || r.url().startsWith('data:')) return r.continue()
-    if (r.url() === 'https://formsubmit.co/ajax/pixeltocloud@gmail.com') {
-      if (r.method() === 'POST') calls++
-      return r.respond({headers: {'access-control-allow-origin':'*','access-control-allow-headers':'content-type'}, contentType:'application/json',body:JSON.stringify({success:String(calls > 1)})})
+    if (r.url().endsWith('/rest/v1/rpc/submit_enquiry')) {
+      const headers = {'access-control-allow-origin':'*','access-control-allow-headers':'content-type,apikey'}
+      if (r.method() === 'OPTIONS') return r.respond({headers, status:204})
+      const data = JSON.parse(r.postData())
+      references.push(data.p_id)
+      calls++
+      return r.respond({headers, contentType:'application/json',body:JSON.stringify(calls === 1 ? null : data.p_id)})
     }
     return r.abort()
   })
@@ -111,6 +116,8 @@ try {
   await p.$eval(button, el=>el.click())
   await p.waitForFunction(()=>document.querySelector('#google-check').innerText.includes('Thank you'))
   assert.equal(calls,2)
+  assert.ok(references[0])
+  assert.equal(references[0],references[1])
   const events = await p.evaluate(()=>window.events)
   assert.equal(events.filter(e=>e[1]==='generate_lead').length,1)
   assert.ok(events.some(e=>e[1]==='contact_click'))

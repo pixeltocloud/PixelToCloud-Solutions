@@ -42,7 +42,8 @@ export default function Privacy() {
           </p>
           <h2>Form processing</h2>
           <p>
-            Inquiry forms are delivered via FormSubmit to pixeltocloud@gmail.com. Do not submit passwords or highly
+            We save enquiries in a private Supabase database and send our team an email via FormSubmit at pixeltocloud@gmail.com.
+            A temporary hash of network information helps limit spam. Do not submit passwords or highly
             sensitive secrets through the public form—we can execute an NDA before detailed technical discussion.
           </p>
           <h2>Cookies & analytics</h2>

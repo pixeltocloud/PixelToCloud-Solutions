@@ -1,34 +1,28 @@
 import { contact } from '../data/founders'
-import { brand } from '../config/brand'
 
-/**
- * Sends a website enquiry through FormSubmit.
- * Throws unless the service confirms it accepted the message, so the form never
- * tells a visitor "sent" when it was not.
- */
+// Retain only a digest and a random reference for retries after an uncertain response.
+const pending = new Map()
+
 export async function submitInquiry(fields) {
-  const { _subject, ...rest } = fields
+  const page = window.location.pathname.replace(/\/*$/, '/')
   const type = fields.requestType === 'Free Google check' ? 'google_check'
-    : window.location.pathname.startsWith('/start-project') ? 'project' : 'contact'
-  // Let the browser set the multipart boundary and avoid a JSON preflight.
-  const body = new FormData()
-  for (const [key, value] of Object.entries({
-    ...rest,
-    _subject: (_subject || `${brand.name} inquiry from ${fields.name || 'a visitor'}`).replace(/[\r\n]+/g, ' ').slice(0, 150),
-    _template: 'table',
-    page: window.location.origin + window.location.pathname,
-  })) {
-    if (value != null) body.set(key, Array.isArray(value) ? value.join(', ') : value)
-  }
+    : page === '/start-project/' ? 'project' : 'contact'
+  const details = Object.fromEntries(Object.entries(fields).filter(([key]) => key !== '_subject'))
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 20000)
   try {
+    const bytes = new TextEncoder().encode(JSON.stringify([page, details]))
+    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)).join('-')
+    const id = pending.get(hash) || crypto.randomUUID()
+    pending.set(hash, id)
     const response = await fetch(contact.formEndpoint, {
-      method: 'POST', headers: { Accept: 'application/json' }, body, signal: controller.signal,
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: contact.publishableKey },
+      body: JSON.stringify({ p_id: id, p_page: page, p_fields: details }),
+      signal: controller.signal,
     })
-    if (!response.ok) throw new Error('Submission failed')
-    const result = await response.json()
-    if (result?.success !== 'true' && result?.success !== true) throw new Error('Submission rejected')
+    if (!response.ok || await response.json() !== id) throw new Error('Storage not confirmed')
+    pending.delete(hash)
   } catch (error) {
     window.dispatchEvent(new CustomEvent('ptc:delivery-error', { detail: type }))
     throw error

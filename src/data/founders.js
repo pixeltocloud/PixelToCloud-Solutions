@@ -38,7 +38,8 @@ export const contact = {
     'https://wa.me/918219352124?text=Hi%20PixelToCloud,%20I%20visited%20pixeltocloud.com%20and%20would%20like%20to%20discuss%20a%20website%20project.',
   appointmentLink:
     'https://wa.me/918219352124?text=Hi%20PixelToCloud,%20I%20would%20like%20to%20request%20a%2015-minute%20intro%20call%20to%20discuss%20scope%20and%20timeline.',
-  formEndpoint: 'https://formsubmit.co/ajax/pixeltocloud@gmail.com',
+  formEndpoint: 'https://uktfexiianrgwdvxupbf.supabase.co/rest/v1/rpc/submit_enquiry',
+  publishableKey: 'sb_publishable_lkfYgKuHgHbTbzOP0cyLJw_GYcKGqH6',
   phones: ['+918219352124', '+918629008768', '+919928196424'],
   siteUrl: 'https://pixeltocloud.com',
   connectUrl: 'https://pixeltocloud.com/connect',
