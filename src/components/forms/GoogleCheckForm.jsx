@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { submitInquiry } from '../../lib/inquiry'
 import FormSuccess from './FormSuccess'
-import { contact } from '../../data/founders'
+import DeliveryHelp from './DeliveryHelp'
 import '../../pages/Contact.css'
 import '../../pages/Clinics.css'
 
@@ -51,7 +51,7 @@ export default function GoogleCheckForm({
       form.reset()
     } catch {
       setStatus('error')
-      setMessage(`The request could not be sent. Email ${contact.email} or message us on WhatsApp.`)
+      setMessage(<DeliveryHelp />)
     }
   }
 

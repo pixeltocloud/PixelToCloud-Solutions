@@ -9,6 +9,7 @@ import { budgetBandsByCurrency, projectTypes, timelines } from '../data/inquiryO
 import { useCurrency } from '../lib/currency'
 import { coupons } from '../data/offers'
 import { submitInquiry } from '../lib/inquiry'
+import DeliveryHelp from '../components/forms/DeliveryHelp'
 import FormSuccess from '../components/forms/FormSuccess'
 import './Contact.css'
 
@@ -65,7 +66,7 @@ export default function Contact() {
       form.reset()
     } catch {
       setStatus('error')
-      setMessage(`The form could not be delivered. Email ${contact.email} or use WhatsApp.`)
+      setMessage(<DeliveryHelp />)
     }
   }
 

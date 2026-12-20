@@ -32,7 +32,7 @@ function recordContact(event) {
 
 function recordLead(event) {
   if (optedOut() || PRIVATE_PATH.test(window.location.pathname)) return
-  window.gtag?.('event', 'generate_lead', {
+  window.gtag?.('event', event.type === 'ptc:lead' ? 'generate_lead' : 'lead_delivery_error', {
     form_type: event.detail,
     page_path: window.location.pathname,
   })
@@ -85,9 +85,11 @@ export default function Analytics() {
   useEffect(() => {
     document.addEventListener('click', recordContact, true)
     window.addEventListener('ptc:lead', recordLead)
+    window.addEventListener('ptc:delivery-error', recordLead)
     return () => {
       document.removeEventListener('click', recordContact, true)
       window.removeEventListener('ptc:lead', recordLead)
+      window.removeEventListener('ptc:delivery-error', recordLead)
     }
   }, [])
 

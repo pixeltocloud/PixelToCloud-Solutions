@@ -78,11 +78,13 @@ try {
   await p.keyboard.up('Shift')
   await p.type('#google-check [name=phone]','1234567890')
   await p.$eval(button, el=>el.click())
-  await p.waitForFunction(()=>document.querySelector('#google-check').innerText.includes('could not be sent')).catch(async e=>{
+  await p.waitForFunction(()=>document.querySelector('#google-check').innerText.includes('could not be confirmed')).catch(async e=>{
     console.log(calls, errors, await p.$eval('#google-check', el=>el.innerText))
     throw e
   })
   assert.equal(calls,1)
+  assert.equal(await p.$$eval('#google-check .is-error a', links=>links.length),2)
+  assert.equal(await p.evaluate(()=>window.events.filter(e=>e[1]==='lead_delivery_error').length),1)
   assert.equal(await p.evaluate(()=>window.events.some(e=>e[1]==='generate_lead')),false)
   await p.$eval(button, el=>el.click())
   await p.waitForFunction(()=>document.querySelector('#google-check').innerText.includes('Thank you'))

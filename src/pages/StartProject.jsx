@@ -6,6 +6,7 @@ import { contact } from '../data/founders'
 import { budgetBandsByCurrency, projectTypes, timelines } from '../data/inquiryOptions'
 import { useCurrency } from '../lib/currency'
 import { submitInquiry } from '../lib/inquiry'
+import DeliveryHelp from '../components/forms/DeliveryHelp'
 import FormSuccess from '../components/forms/FormSuccess'
 
 const steps = ['Need', 'Business', 'Scope', 'Budget', 'Contact', 'Review']
@@ -103,7 +104,7 @@ export default function StartProject() {
       setStatus('success')
     } catch {
       setStatus('error')
-      setError(`The brief could not be delivered. Email ${contact.email} or use WhatsApp. Your answers are still on this page.`)
+      setError(<DeliveryHelp />)
     }
   }
 
