@@ -34,9 +34,9 @@ try {
   await p.setRequestInterception(true)
   p.on('request', r => {
     if (r.url().startsWith(base) || r.url().startsWith('data:')) return r.continue()
-    if (r.url().startsWith('https://api.web3forms.com/')) {
+    if (r.url() === 'https://formsubmit.co/ajax/pixeltocloud@gmail.com') {
       if (r.method() === 'POST') calls++
-      return r.respond({headers: {'access-control-allow-origin':'*','access-control-allow-headers':'content-type'}, contentType:'application/json',body:JSON.stringify({success:calls > 1})})
+      return r.respond({headers: {'access-control-allow-origin':'*','access-control-allow-headers':'content-type'}, contentType:'application/json',body:JSON.stringify({success:String(calls > 1)})})
     }
     return r.abort()
   })

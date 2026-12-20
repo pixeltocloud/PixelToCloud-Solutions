@@ -2,7 +2,7 @@ import { contact } from '../data/founders'
 import { brand } from '../config/brand'
 
 /**
- * Sends a website enquiry by email through Web3Forms.
+ * Sends a website enquiry through FormSubmit.
  * Throws unless the service confirms it accepted the message, so the form never
  * tells a visitor "sent" when it was not.
  */
@@ -14,11 +14,8 @@ export async function submitInquiry(fields) {
   const body = new FormData()
   for (const [key, value] of Object.entries({
     ...rest,
-    access_key: contact.formAccessKey,
-    subject: _subject || `${brand.name} inquiry from ${fields.name || 'a visitor'}`,
-    from_name: 'PixelToCloud website',
-    replyto: fields.email || undefined,
-    botcheck: '',
+    _subject: (_subject || `${brand.name} inquiry from ${fields.name || 'a visitor'}`).replace(/[\r\n]+/g, ' ').slice(0, 150),
+    _template: 'table',
     page: window.location.origin + window.location.pathname,
   })) {
     if (value != null) body.set(key, Array.isArray(value) ? value.join(', ') : value)
@@ -29,7 +26,9 @@ export async function submitInquiry(fields) {
     const response = await fetch(contact.formEndpoint, {
       method: 'POST', headers: { Accept: 'application/json' }, body, signal: controller.signal,
     })
-    if (!response.ok || (await response.json())?.success !== true) throw new Error('Submission failed')
+    if (!response.ok) throw new Error('Submission failed')
+    const result = await response.json()
+    if (result?.success !== 'true' && result?.success !== true) throw new Error('Submission rejected')
   } catch (error) {
     window.dispatchEvent(new CustomEvent('ptc:delivery-error', { detail: type }))
     throw error
