@@ -6,6 +6,8 @@ import { contact } from './data/founders'
 import './owner.css'
 import { active, Contacts, day, downloadLeads, due, duplicates, History, ManualLead, Report, source } from './OwnerTools'
 
+// This dashboard uses explicit sign-in and typed codes, never URL sessions.
+if (location.hash) history.replaceState(null,'',location.pathname+location.search)
 const client = createClient(new URL(contact.formEndpoint).origin, contact.publishableKey, {
   auth: { persistSession: false, detectSessionInUrl: false, storageKey: 'lead-owner' }
 })

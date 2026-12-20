@@ -22,10 +22,11 @@ try {
   const rows = [lead,{...lead,id:'two',stage:'Won',amount:500,created_at:'2022-01-01T00:00:00Z',
     fields:{name:'Two',email:'A@example.com',source:'Web'}}]
   let signup,update,added,mfa=false,verified=false
+  let recoveryAttempts=0,changed=false
   await page.setRequestInterception(true)
   page.on('request',r=>{
     if (r.url().startsWith(base) || r.url().startsWith('data:')) return r.continue()
-    const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*'}
+    const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET, POST, PUT'}
     if (r.method()==='OPTIONS') return r.respond({headers,status:204})
     const path = new URL(r.url()).pathname
     let result
@@ -34,6 +35,16 @@ try {
     else if(path.endsWith('/signup')) {signup=JSON.parse(r.postData()).email;result={id:'mock-owner'}}
     else if(path.endsWith('/recover')) result={}
     else if(path.endsWith('/challenge')) result={id:'challenge'}
+    else if(path.endsWith('/verify') && JSON.parse(r.postData()).type==='recovery'){
+      recoveryAttempts++
+      if(JSON.parse(r.postData()).token!=='12345678')
+        return r.respond({headers,status:403,contentType:'application/json',body:'{"message":"expired"}'})
+      result={access_token:'mock',refresh_token:'mock',expires_in:3600,user:{id:'owner'}}
+    }
+    else if(path.endsWith('/user') && r.method()==='PUT'){
+      changed=JSON.parse(r.postData()).password==='mock-reset-password'
+      result={id:'owner'}
+    }
     else if(path.endsWith('/verify')) {
       assert.equal(JSON.parse(r.postData()).code,'123456')
       verified=true
@@ -45,8 +56,9 @@ try {
     else { errors.push(path); return r.abort() }
     return r.respond({headers,contentType:'application/json',body:JSON.stringify(result)})
   })
-  await page.goto(base+'leads/')
+  await page.goto(base+'leads/#access_token=fake&refresh_token=fake')
   await page.waitForSelector('[name=email]')
+  assert.equal(new URL(page.url()).hash,'')
   await page.type('[name=email]','owner@example.com')
   await page.type('[name=password]','mock')
   await page.click('button')
@@ -120,6 +132,24 @@ try {
   await page.type('[name=email]','owner@example.com')
   await page.click('button[type=button]')
   await page.waitForSelector('[name=token]')
+  await page.type('[name=token]','11111111')
+  await page.type('[name=password]','mock-reset-password')
+  await page.type('[name=repeat]','mock-reset-passwor')
+  await page.click('form button')
+  await page.waitForFunction(()=>document.body.innerText.includes('Passwords must match'))
+  assert.equal(recoveryAttempts,0)
+  await page.type('[name=repeat]','d')
+  await page.click('form button')
+  await page.waitForFunction(()=>document.body.innerText.includes('Invalid or expired'))
+  assert.equal(changed,false)
+  await page.click('button[type=button]')
+  await page.waitForFunction(()=>!document.querySelector('[name=token]').value)
+  await page.type('[name=token]','12345678')
+  await page.click('form button')
+  await page.waitForFunction(()=>document.body.innerText.includes('Password updated'))
+  assert.equal(changed,true)
+  assert.equal(recoveryAttempts,2)
+  assert.equal(await page.$('.summary'),null)
   await page.reload()
   await page.waitForSelector('[name=email]')
   await page.click('form button:last-of-type')

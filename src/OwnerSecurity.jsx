@@ -13,6 +13,7 @@ export function OwnerLogin({client,enter}) {
   const [factor,challenge]=useState(null)
   const [reset,recover]=useState(false)
   const [setup,register]=useState(false)
+  const busy=msg==='Checking…'||msg==='Requesting code…'
   async function finish(data) {
     const totp=data.user?.factors?.find(f=>f.factor_type==='totp' && f.status==='verified')
     if(totp){challenge(totp.id);set('Enter the code from your authenticator.')}
@@ -27,6 +28,7 @@ export function OwnerLogin({client,enter}) {
   }
   async function login(event) {
     event.preventDefault()
+    if(busy) return
     const form=event.currentTarget
     const email=form.elements.email.value.trim()
     const password=form.elements.password.value
@@ -42,8 +44,9 @@ export function OwnerLogin({client,enter}) {
         return set('Check the business inbox for a confirmation message, then return here to sign in. If already registered, sign in or reset your password.')
       }
       if(reset) {
+        if(password!==form.elements.repeat.value) return set('Passwords must match.')
         const result=await client.auth.verifyOtp({email,token:form.elements.token.value.trim(),type:'recovery'})
-        if(result.error) throw result.error
+        if(result.error || !result.data.session) return set('Invalid or expired code. Check the latest email or request a new code.')
         const mfa=result.data.user.factors?.find(f=>f.status==='verified' && f.factor_type==='totp')
         if(mfa) {
           const verified=await client.auth.mfa.challengeAndVerify({factorId:mfa.id,code:form.elements.mfa.value.trim()})
@@ -51,36 +54,45 @@ export function OwnerLogin({client,enter}) {
         }
         const update=await client.auth.updateUser({password})
         if(update.error) throw update.error
-        return enter(true)
+        form.reset()
+        await client.auth.signOut({scope:'local'})
+        recover(false)
+        return set('Password updated. Sign in with your new password.')
       }
       const {data,error}=await client.auth.signInWithPassword({email,password})
       if(error) throw error
       form.reset()
       await finish(data)
-    } catch {set(reset?'Reset failed. Request a new code and check your authenticator.':'Check your credentials and connection.')}
+    } catch {
+      if(reset) await client.auth.signOut({scope:'local'}).catch(()=>{})
+      set(reset?'Reset failed. Request a new code and check your authenticator.':'Check your credentials and connection.')
+    }
   }
   async function request(event) {
-    const input=event.currentTarget.form.elements.email
+    const form=event.currentTarget.form
+    const input=form.elements.email
     if(!input.reportValidity()) return
     set('Requesting code…')
     try {
       const {error}=await client.auth.resetPasswordForEmail(input.value.trim())
       if(error) throw error
+      if(!reset) form.elements.password.value=''
+      else form.elements.token.value=''
       recover(true)
-      set('If eligible, check your email for a code. If you only see a link, contact the project administrator.')
+      set('Check your inbox for the latest PixelToCloud password reset code. Use at least 14 characters for your new password.')
     } catch {set('Unable to request a code. Check Supabase email settings or try later.')}
   }
   return <section className="card login">
     <small>PixelToCloud / Private</small><h1>Lead inbox</h1>
     {factor?<Code verify={verify}/>:<form onSubmit={login}>
-      <label>Owner email<input name="email" type="email" autoComplete="username" required/></label>
-      {reset && <><label>Email recovery code<input name="token" required/></label>
+      <label>Owner email<input name="email" type="email" autoComplete="username" readOnly={reset||busy} required/></label>
+      {reset && <><label>Email recovery code<input name="token" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}" required/></label>
         <label>Authenticator code if enabled<input name="mfa" inputMode="numeric"/></label></>}
       <label>{reset||setup?'New password':'Password'}<input name="password" type="password" minLength={reset||setup?14:1}
         autoComplete={reset||setup?'new-password':'current-password'} required/></label>
-      {setup && <label>Repeat new password<input name="repeat" type="password" autoComplete="new-password" required/></label>}
-      <button disabled={msg==='Checking…'}>{setup?'Send confirmation':reset?'Set password':'Sign in'}</button>
-      {!setup && <button type="button" onClick={request} disabled={msg==='Requesting code…'}>{reset?'Resend code':'Forgot password?'}</button>}
+      {(setup||reset) && <label>Repeat new password<input name="repeat" type="password" autoComplete="new-password" required/></label>}
+      <button disabled={busy}>{setup?'Send confirmation':reset?'Set password':'Sign in'}</button>
+      {!setup && <button type="button" onClick={request} disabled={busy}>{reset?'Resend code':'Forgot password?'}</button>}
       {!reset && <button type="button" onClick={e=>{e.currentTarget.form.reset();register(!setup);set('')}}>{setup?'Back to sign in':'First-time owner setup'}</button>}
       {reset && <button type="button" onClick={()=>location.reload()}>Cancel</button>}
     </form>}
