@@ -30,7 +30,7 @@ try {
   p.setDefaultTimeout(6000)
   const errors = []
   p.on('pageerror', e => errors.push(e.message))
-  let calls = 0
+  let last, calls = 0
   const references = []
   await p.setRequestInterception(true)
   p.on('request', r => {
@@ -39,6 +39,7 @@ try {
       const headers = {'access-control-allow-origin':'*','access-control-allow-headers':'content-type,apikey'}
       if (r.method() === 'OPTIONS') return r.respond({headers, status:204})
       const data = JSON.parse(r.postData())
+      last=data
       references.push(data.p_id)
       calls++
       return r.respond({headers, contentType:'application/json',body:JSON.stringify(calls === 1 ? null : data.p_id)})
@@ -127,6 +128,50 @@ try {
   assert.equal(await p.evaluate(()=>window.events.length),events.length)
   assert.deepEqual(errors,[])
   console.log('Validation, rejection, retry, success, tracking and opt-out passed')
+  // Exercise all public form placements, with delivery intercepted before leaving Chrome.
+  const routes=['','clinics','restaurants','shops','ca-firms','coaching','schools','hotels','real-estate','manufacturers','contact','start-project']
+  for(const route of routes){
+    const before=calls
+    await open((route?route+'/':'')+'?utm_source=google')
+    await p.evaluate(()=>{localStorage.removeItem('ptc-analytics')})
+    await p.reload()
+    if(route==='start-project'){
+      const next=()=>p.click('.ag-form button.ag-btn-solid')
+      await p.waitForSelector('input[name=need]')
+      await p.$eval('input[name=need]',el=>el.click())
+      await next()
+      await p.type('.ag-form label:first-of-type input','Mock Ltd')
+      await p.type('.ag-form label:nth-of-type(2) input','Design')
+      await next()
+      await p.type('.ag-form textarea','Please build a professional business website.')
+      await next()
+      await p.$$eval('.ag-form select',els=>els.forEach(el=>{
+        el.selectedIndex=1; el.dispatchEvent(new Event('change',{bubbles:true}))
+      }))
+      await next()
+      await p.type('.ag-form input[autocomplete=name]','Mock Client')
+      await p.type('.ag-form input[type=email]','mock@example.org')
+      await next()
+      await next()
+    } else {
+      const selector=route==='contact'?'form.contact-form':'#google-check form'
+      await p.waitForSelector(selector)
+      await p.$eval(selector,form=>{
+        const values={business:'Mock company',city:'Delhi',name:'Mock Client',phone:'9876543210',
+          email:'mock@example.org',country:'India',details:'Please create a professional new website.'}
+        for(const [key,value] of Object.entries(values)) if(form.elements[key]) form.elements[key].value=value
+        for(const el of form.querySelectorAll('select[required]')) el.selectedIndex=1
+        if(form.elements.consent) form.elements.consent.checked=true
+        form.requestSubmit()
+      })
+    }
+    await p.waitForSelector('.px-form-success')
+    assert.equal(calls,before+1,route)
+    assert.equal(last.p_page,route?'/'+route+'/':'/')
+    assert.equal(last.p_fields.name,'Mock Client')
+    assert.equal(last.p_fields.source,'google')
+  }
+  console.log('12 form locations passed with mocked database responses')
   const owner = await browser.newPage()
   owner.setDefaultTimeout(8000)
   owner.on('pageerror',e=>errors.push(e.message))

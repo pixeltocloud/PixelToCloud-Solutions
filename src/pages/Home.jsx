@@ -6,6 +6,7 @@ import { clientSites } from '../data/clientSites'
 import { testimonials } from '../data/testimonials'
 import { packages } from '../data/pricing'
 import GoogleCheckForm from '../components/forms/GoogleCheckForm'
+import { Estimate } from '../components/forms/ConversionTools'
 import SoftwareList from '../components/site/SoftwareList'
 import { findPlace } from '../data/places'
 import { ContactBand, CurrencyToggle, Price, WhatsAppIcon, whatsappHref } from '../components/site/px'
@@ -172,6 +173,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Estimate />
 
       <section className="px-section is-mist" aria-labelledby="steps-title">
         <div className="px-wrap">

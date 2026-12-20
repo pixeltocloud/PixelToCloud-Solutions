@@ -1,6 +1,7 @@
 import { websiteGuarantee } from '../data/guarantee.js'
 import { Link } from 'react-router-dom'
-import Seo from '../components/seo/Seo'
+import { publicProjects } from '../data/caseStudies'
+import Seo, { breadcrumb } from '../components/seo/Seo'
 import { CtaBand } from '../components/site/blocks'
 import StageLine from '../components/site/StageLine'
 import WorkPortfolio from '../components/work/WorkPortfolio'
@@ -9,50 +10,39 @@ import { brand } from '../config/brand'
 import { deliveryStages } from '../data/catalog'
 import './WorkPage.css'
 
-const studies = [
-  {
-    title: 'RegisterBizTax',
-    problem: 'Tax return review depended on multi-day email chains.',
-    built: 'A portal for GST and tax calculations, an encrypted document vault, return tracking, and billing.',
-    outcome: 'Review of client returns moved to same-day turnaround.',
-    to: '/work/registerbiztax',
-  },
-  {
-    title: 'Harish Renova',
-    problem: 'Patients needed a clear path to book a consultation on a clinical site.',
-    built: 'A clinical site with booking, WhatsApp confirmation, and emergency routing.',
-    outcome: 'A confirmed consultation can be requested in under a minute on a phone.',
-    to: '/work/harish-renova',
-  },
-  {
-    title: 'Saini Handicrafts',
-    problem: 'Handmade work needed an editorial catalog that could reach overseas buyers.',
-    built: 'An editorial catalog with multi-currency pricing and commission inquiries.',
-    outcome: 'Commission inquiries from overseas jumped after launch.',
-    to: '/work/saini-handicrafts',
-  },
-]
-
 export default function Work() {
   return (
     <div className="ag ag-page work-page">
-      <Seo title={`Our work: websites and software we have built | ${brand.name}`} description="Live websites for doctors, CA firms, shops and teachers, plus software products like PharmaOS pharmacy billing, AccreditOS for colleges and GrowthOS marketing." path="/work" />
+      <Seo title={`Our work: websites and software we have built | ${brand.name}`} description="Live websites for doctors, CA firms, shops and teachers, plus software products like PharmaOS pharmacy billing, AccreditOS for colleges and GrowthOS marketing." path="/work"
+        schema={[
+          breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }]),
+          {
+            '@type': 'ItemList',
+            name: 'Client website case studies',
+            itemListElement: publicProjects.map((study, index) => ({
+              '@type': 'ListItem', position: index + 1, name: study.shortTitle,
+              url: `https://pixeltocloud.com/work/${study.slug}/`,
+            })),
+          },
+        ]}
+      />
       <section className="ag-hero">
         <div className="ag-wrap">
           <p className="ag-eye">Work</p>
           <h1>Websites and software we have built.</h1>
           <p className="ag-lead">
-            Live client websites first, then software products, then the projects we can describe from brief to result.
+            Visit the client sites below or read how each project works, from a clinic appointment request to a custom art enquiry.
           </p>
           <div className="ag-actions">
             <Link className="ag-btn ag-btn-light" to={brand.primaryHref}>Discuss a similar project</Link>
-            <Link className="ag-btn ag-btn-ghost" to="/contact">Talk to us</Link>
+            <Link className="ag-btn ag-btn-ghost" to="/work#work-studies-title">Browse case studies</Link>
           </div>
         </div>
       </section>
 
       <section className="ag-sheet cream">
         <div className="ag-wrap-wide">
+          <h2>Client websites</h2>
           <WorkPortfolio />
         </div>
       </section>
@@ -61,7 +51,7 @@ export default function Work() {
         <div className="px-wrap">
           <div className="px-head">
             <h2 id="software-title">Software we have built</h2>
-            <p>Business software and our own products. Some are private builds shown with sample data; we can show any of them on a call.</p>
+            <p>PharmaOS is a private build. AccreditOS uses a fictional college and sample data. We use GrowthOS for social media work.</p>
           </div>
           <SoftwareList />
         </div>
@@ -78,27 +68,26 @@ export default function Work() {
           text: stage.summary,
           detail: stage.deliverable,
         }))}
-        note={`${websiteGuarantee} Applications, mobile products, and infrastructure use their own milestone schedule. Published case studies took between 2 and 8 weeks because the scope was larger.`}
+        note={`${websiteGuarantee} Applications, mobile products, and infrastructure use their own milestone schedule.`}
       />
 
       <section className="ag-sheet" aria-labelledby="work-studies-title">
         <div className="ag-wrap">
           <header className="ag-section-head">
-            <p className="ag-kicker">Documented studies</p>
-            <h2 id="work-studies-title">Evidence from shipped client work</h2>
-            <p>Outcomes below are the ones already documented for each engagement.</p>
+            <p className="ag-kicker">Project notes</p>
+            <h2 id="work-studies-title">Client website case studies</h2>
+            <p>Each study includes a link to the public website.</p>
           </header>
           <ul className="work-studies">
-            {studies.map((study) => (
-              <li key={study.to}>
-                <h3>{study.title}</h3>
-                <p><b>Problem</b> {study.problem}</p>
-                <p><b>Built</b> {study.built}</p>
-                <p><b>Outcome</b> {study.outcome}</p>
-                <Link className="ag-btn ag-btn-line" to={study.to}>Read the case study</Link>
+            {publicProjects.map((study) => (
+              <li key={study.slug}>
+                <h3>{study.shortTitle}</h3>
+                <p>{study.features[0]}</p>
+                <Link className="ag-btn ag-btn-line" to={`/work/${study.slug}`}>Read study<span className="sr-only"> for {study.shortTitle}</span></Link>
               </li>
             ))}
           </ul>
+          <p className="studio-flow-more"><Link to="/services">Explore services</Link> · <Link to="/locations/alwar">Alwar studio</Link> · <a href="/service-brochure.html">Service brochure (English / <span lang="hi">हिन्दी</span>)</a></p>
         </div>
       </section>
       <CtaBand />

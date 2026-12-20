@@ -10,6 +10,7 @@ import { useCurrency } from '../lib/currency'
 import { coupons } from '../data/offers'
 import { submitInquiry } from '../lib/inquiry'
 import DeliveryHelp from '../components/forms/DeliveryHelp'
+import { Requests } from '../components/forms/ConversionTools'
 import FormSuccess from '../components/forms/FormSuccess'
 import './Contact.css'
 
@@ -102,6 +103,7 @@ export default function Contact() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
               <a className="ag-btn ag-btn-light" href="#project-inquiry">Start a project</a>
+              <a className="ag-btn ag-btn-light" href="#requests">Audit or consultation · हिन्दी</a>
             </div>
           </div>
         </div>
@@ -197,7 +199,8 @@ export default function Contact() {
                 />
               </label>
 
-              <div className="contact-form-actions">
+              <p>We’ll use these details to respond to your enquiry. <Link to="/privacy">Privacy policy</Link></p>
+          <div className="contact-form-actions">
                 <button className="ag-btn ag-btn-solid contact-submit" type="submit" disabled={status === 'loading'}>
                   {status === 'loading' ? 'Sending…' : 'Send project inquiry →'}
                 </button>
@@ -252,6 +255,8 @@ export default function Contact() {
           </aside>
         </div>
       </section>
+
+      <Requests />
 
       <StageLine
         kicker="What happens next"

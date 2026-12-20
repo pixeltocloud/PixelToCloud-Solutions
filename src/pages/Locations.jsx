@@ -17,8 +17,8 @@ export default function Locations() {
   return (
     <>
       <Seo
-        title="Locations: Rajasthan, all of India and abroad | PixelToCloud"
-        description="PixelToCloud builds websites, software and marketing for businesses in all 41 districts of Rajasthan, every Indian state and union territory, the UAE, USA, UK, Canada, Australia and more."
+        title="Web design service areas | Alwar, Rajasthan and beyond | PixelToCloud"
+        description="Based in Alwar, Rajasthan, PixelToCloud offers website design, local SEO and software development across India and online for international clients."
         path="/locations"
         schema={breadcrumb([{ name: 'Home', path: '/' }, { name: 'Locations', path: '/locations' }])}
       />
@@ -26,15 +26,21 @@ export default function Locations() {
         <div className="px-wrap">
           <h1>Where we work</h1>
           <p className="px-hero-lede">
-            Our studio is in Alwar, Rajasthan. We work with businesses in every district of Rajasthan,
-            every state of India and in other countries, online by WhatsApp, phone and video call.
+            Meet us in <Link to="/locations/alwar">Alwar, Rajasthan</Link> or work with us online.
+            Choose your area for service ideas, prices and contact options.
           </p>
+          <nav aria-label="Service area directory" className="px-actions">
+            <a className="px-link" href="#districts">Rajasthan districts</a>
+            <a className="px-link" href="#states">States and territories</a>
+            <a className="px-link" href="#international">Outside India</a>
+            <Link className="px-link" to="/about">Meet the team</Link>
+          </nav>
         </div>
       </section>
       <section className="px-section">
         <div className="px-wrap">
           <div className="px-head">
-            <h2>All 41 districts of Rajasthan</h2>
+            <h2 id="districts">All {rajasthanDistricts.length} districts of Rajasthan</h2>
             <p>From Alwar and Jaipur to Jaisalmer and Banswara.</p>
           </div>
           <PlaceList items={rajasthanDistricts} />
@@ -43,7 +49,7 @@ export default function Locations() {
       <section className="px-section is-mist">
         <div className="px-wrap">
           <div className="px-head">
-            <h2>Every Indian state and union territory</h2>
+            <h2 id="states">Every Indian state and union territory</h2>
             <p>The same prices and the same team, wherever you are in India.</p>
           </div>
           <PlaceList items={indianStates} />
@@ -52,8 +58,8 @@ export default function Locations() {
       <section className="px-section">
         <div className="px-wrap">
           <div className="px-head">
-            <h2>Outside India</h2>
-            <p>Prices in US dollars and calls in your time zone.</p>
+            <h2 id="international">Outside India</h2>
+            <p>See local call times and request a written quote.</p>
           </div>
           <PlaceList items={countries} />
         </div>

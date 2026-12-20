@@ -24,3 +24,30 @@ b { color:#a04322 }
 .detail>* { flex:1 1 300px; min-width:0 }
 dt { text-transform:capitalize }
 dd { margin:0 0 10px; white-space:pre-wrap }
+.daily,.filters,.contacts { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:18px 0; justify-content:space-between }
+.daily { background:#142640; color:white; border-radius:16px; padding:20px }
+.daily button { background:#ffdfae; color:#602e08 }
+.filters { align-items:end }
+.filters label { flex:1 1 165px; min-width:0; margin:0; font-size:.9rem }
+.filters input,.filters select { min-width:0; height:48px }
+.secondary { background:#dfebff; color:#123c89 }
+.secondary:hover,.daily button:hover { background:#ccdffb }
+.panel { padding:20px; margin-bottom:20px }
+.metrics,fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; border:0; margin:0; padding:0; min-width:0 }
+.metrics strong { display:block; font-size:1.45rem }
+@media(min-width:700px) { .metrics { grid-template-columns:repeat(4,1fr) } }
+@media(max-width:520px) { fieldset { grid-template-columns:1fr } }
+details { border-top:1px solid #d8e3ef; padding-top:12px; margin-top:16px }
+summary,.contacts a { color:#1355bc; cursor:pointer; font-weight:600 }
+.contacts { justify-content:start }
+.scroll { overflow:auto }
+table { width:100%; border-collapse:collapse; font-size:.9rem }
+td,th { text-align:right; padding:10px; border-bottom:1px solid #d8e3ef; white-space:nowrap }
+th:first-child { text-align:left; white-space:normal; min-width:110px }
+.history p { white-space:pre-wrap; margin:4px 0 14px }
+.history>div { margin-top:14px }
+
+
+.login button+button,.panel button {margin:8px 0}
+.panel summary {cursor:pointer}
+.panel code {overflow-wrap:anywhere}

@@ -4,7 +4,24 @@ import Seo, { breadcrumb, faqSchema } from '../components/seo/Seo'
 import { ContactBand, Price, WhatsAppIcon, whatsappHref } from '../components/site/px'
 import { findPlace, sectors } from '../data/places'
 import { findOffering } from '../data/offerings'
+import { contact } from '../data/founders'
 import NotFound from './NotFound'
+
+const examples = {
+  clinics: ['dr-archit-joshi', 'Dr. Archit Joshi’s physiotherapy website'],
+  coaching: ['ajay-choudhary-chemistry', 'Chemistry class resources'],
+  retail: ['akns-cctv', 'AKNS CCTV Hub’s installation services'],
+  handicrafts: ['shridaa-arts', 'Shridaa Arts’ wall preview'],
+  events: ['sj-entertainment-choreography', 'SJ Entertainment’s dance portfolio'],
+  professional: ['registerbiztax', 'RegisterBizTax’s tax assessment'],
+}
+
+function sectorIdea(key, name) {
+  if (key === 'clinics') return `A clinic page with directions in ${name}, appointment requests and WhatsApp reminders.`
+  return sectors[key].idea.replace('<place>', name)
+    .replace('that rank on Google', 'with search-friendly titles')
+    .replace(' so no enquiry is lost', '')
+}
 
 const mainServices = [
   'web-development', 'ecommerce', 'google-business-profile', 'seo', 'social-media-management',
@@ -57,7 +74,7 @@ export default function Location() {
   const near = (place.near || []).map(findPlace).filter(Boolean)
   const title = place.type === 'country'
     ? `Website and software development company for ${place.name} businesses | PixelToCloud`
-    : `Website design, software and digital marketing in ${place.name} | PixelToCloud`
+    : `Website design, software and digital marketing in ${label} | PixelToCloud`
   const description = place.type === 'country'
     ? `PixelToCloud builds websites, custom software, apps and WhatsApp automation for businesses in ${place.name}. Websites from $299, fixed quotes, ${place.currency} invoicing.`
     : `Website design, SEO, Google Business Profile, social media, WhatsApp automation and software for businesses in ${label}. Websites from ₹9,999.`
@@ -71,7 +88,7 @@ export default function Location() {
         schema={[
           {
             '@type': 'Service',
-            '@id': `https://pixeltocloud.com${path}#service`,
+            '@id': `https://pixeltocloud.com${path}/#service`,
             name: `Website design, software and digital marketing in ${place.name}`,
             serviceType: 'Website design and development',
             provider: { '@id': 'https://pixeltocloud.com/#organization' },
@@ -94,11 +111,13 @@ export default function Location() {
 
       <section className="px-detail-hero">
         <div className="px-wrap">
-          <p className="px-crumbs"><Link to="/locations">Locations</Link> / {label}</p>
+          <nav className="px-crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link> / <Link to="/locations">Locations</Link> / <span aria-current="page">{label}</span>
+          </nav>
           <h1>
             {place.type === 'country'
               ? `Websites and software for businesses in ${place.name}`
-              : `Website design, software and digital marketing in ${place.name}`}
+              : `Website design, software and digital marketing in ${label}`}
           </h1>
           <p className="px-hero-lede">
             {place.note}{' '}
@@ -108,6 +127,15 @@ export default function Location() {
                 ? `PixelToCloud works with ${place.name} businesses online from India, with invoices in ${place.currency}.`
                 : `PixelToCloud works with businesses across ${place.name} online from Alwar, Rajasthan.`}
           </p>
+          {place.slug === 'alwar' && (
+            <p>Ram Mandir, 30 Beegha, Shalimar, Alwar, Rajasthan 301001 · <a href={`tel:${contact.whatsapp}`}>{contact.whatsapp}</a></p>
+          )}
+          {place.slug === 'alwar' && (
+            <p>Local project · <Link to="/work/dr-neeraj-rathee">Dr. Neeraj Rathee’s oncology practice website</Link></p>
+          )}
+          {place.slug === 'bharatpur' && (
+            <p>Local project · <Link to="/work/akns-cctv">CCTV installation website for Anil Kumar &amp; Sons</Link></p>
+          )}
           <div className="px-actions">
             <a className="px-btn px-btn-whatsapp" href={whatsappHref(`Hi PixelToCloud, I have a business in ${place.name} and would like a quote.`)} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon /> Get a quote on WhatsApp
@@ -122,18 +150,19 @@ export default function Location() {
         <div className="px-wrap">
           <div className="px-head">
             <h2>What we build for businesses in {place.name}</h2>
-            <p>Ideas for the kinds of businesses most common in {place.name}. Every project starts with what you need, not a template.</p>
+            <p>These are project ideas. Links show examples from our wider portfolio.</p>
           </div>
           <div className="px-detail-cols px-sector-cols">
             {place.sectors.map((key) => (
               <div key={key}>
                 <h3>{sectors[key].name}</h3>
-                <p>{sectors[key].idea.replace('<place>', place.name).replace('<specialty>', 'specialist')}</p>
+                <p>{sectorIdea(key, place.name)}</p>
+                {examples[key] && <Link className="px-link" to={`/work/${examples[key][0]}`}>{examples[key][1]}</Link>}
               </div>
             ))}
           </div>
           <div className="px-searches">
-            <h3>Searches we help {place.name} businesses show up for</h3>
+            <h3>Example customer searches in {place.name}</h3>
             <ul className="px-occasions">
               {place.sectors.flatMap((key) => sectors[key].searches || []).map((phrase) => (
                 <li key={phrase}>{phrase.replace('<place>', place.name)}</li>
@@ -142,7 +171,7 @@ export default function Location() {
           </div>
           {place.cities ? (
             <p className="px-note">
-              We work with businesses in {place.cities.join(', ')} and every other city and town in {place.name}.
+              Online service areas include {place.cities.join(', ')}.
             </p>
           ) : null}
         </div>
@@ -152,13 +181,13 @@ export default function Location() {
         <div className="px-wrap">
           <div className="px-head">
             <h2>Services and starting prices</h2>
-            <p>The same prices everywhere{place.type === 'country' ? '' : ' in India'}. You get a fixed written quote before work starts.</p>
+            <p>You get a fixed written quote before work starts.</p>
           </div>
           <ul className="px-rows">
             {mainServices.map((item) => (
               <li key={item.slug}>
                 <Link to={`/services/${item.slug}`}>
-                  <strong>{item.name}{place.type === 'country' ? '' : ` in ${place.name}`}</strong>
+                  <strong>{item.name}</strong>
                   <Price amount={item.from} unit={item.unit} />
                   <span className="px-row-line">{item.line}</span>
                 </Link>
@@ -172,6 +201,7 @@ export default function Location() {
         <div className="px-wrap px-detail-cols">
           <div>
             <h2>How we work with you</h2>
+            <p>Meet <Link to="/about">our Alwar team</Link> and browse <Link to="/work">client websites</Link>.</p>
             <ul>
               <li>Tell us what you need on WhatsApp or a short call{place.type === 'country' ? '' : ', in Hindi or English'}.</li>
               <li>Get a fixed quote with the price and delivery date in writing.</li>
@@ -205,7 +235,7 @@ export default function Location() {
         </section>
       ) : null}
 
-      <ContactBand title={`Have a business in ${place.name}?`} text="Send a WhatsApp message with what you need. You will get a clear answer on price and time, usually the same day." />
+      <ContactBand title={`Have a business in ${place.name}?`} text="Send a WhatsApp message with what you need. You will get a clear answer on price and time." />
     </>
   )
 }

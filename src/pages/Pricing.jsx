@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
 import { brand } from '../config/brand'
 import { packages } from '../data/pricing'
+import { Estimate } from '../components/forms/ConversionTools'
 import { celebrationItems, monthlyPlans, serviceGroups } from '../data/offerings'
 import { ContactBand, CurrencyToggle, Price, whatsappHref } from '../components/site/px'
 
@@ -24,6 +25,8 @@ export default function Pricing() {
           <CurrencyToggle />
         </div>
       </section>
+
+      <Estimate />
 
       <section className="px-section" aria-labelledby="web-plans">
         <div className="px-wrap">

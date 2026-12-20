@@ -1,0 +1,41 @@
+.conversion {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 50rem);
+  margin: 2rem auto;
+  scroll-margin-top: 7rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #cbd9e7;
+  border-radius: 1.25rem;
+  color: #142941;
+  background: #f4f8fc;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.conversion h2 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0; color: inherit; }
+.conversion p { margin: 1rem 0; color: inherit; }
+.conversion a { color: #154da4; text-decoration: underline; font-weight: 700; }
+.conversion-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.conversion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); column-gap: 1rem; }
+.conversion fieldset { min-width: 0; border: 0; padding: 0; margin: 1rem 0; }
+.conversion legend { padding: 0; }
+.conversion label { display: grid; gap: .35rem; min-width: 0; margin-top: .8rem; font-weight: 600; }
+.conversion :is(input:not([type=checkbox]), select, textarea, button) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #708399;
+  border-radius: .55rem;
+  padding: .5rem .7rem;
+}
+.conversion .conversion-check { display: flex; align-items: center; gap: .6rem; cursor: pointer; min-height: 44px; }
+.conversion input[type=checkbox] { width: 1.2rem; height: 1.2rem; flex: none; }
+.conversion button { width: auto; cursor: pointer; }
+.conversion button[type=submit], .conversion output { background: #143753; color: white; margin-top: 1rem; padding: .8rem 1rem; border-radius: .7rem; }
+.conversion :focus-visible { outline: 3px solid #1559bd; outline-offset: 3px; }
+.conversion [data-status=error] { color: #992626; }

@@ -14,3 +14,8 @@ AUDIT_*
 WEBSITE_AUDIT_*
 
 supabase/.temp/
+*.ptc
+*.dump
+*.dump.age
+*.agekey
+leads-*.csv

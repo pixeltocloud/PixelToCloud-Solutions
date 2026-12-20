@@ -205,7 +205,8 @@ export default function StartProject() {
                   ))}
                 </dl>
               )}
-              {error ? <p className="ag-error" role="alert" tabIndex={-1} ref={errorRef}>{error}</p> : null}
+              <p>We’ll use this brief to prepare a response. <Link to="/privacy">Privacy policy</Link></p>
+          {error ? <p className="ag-error" role="alert" tabIndex={-1} ref={errorRef}>{error}</p> : null}
               <div className="ag-actions">
                 {step > 0 ? <button type="button" className="ag-btn ag-btn-line" onClick={() => { setError(''); setStep((current) => current - 1) }}>Back</button> : null}
                 {step < 5 ? <button type="button" className="ag-btn ag-btn-solid" onClick={next}>Continue</button> : (

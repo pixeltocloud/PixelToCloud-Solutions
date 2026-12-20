@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "test": "node scripts/check-enquiries.mjs",
+    "backup:leads": "node scripts/backup-leads.mjs",
+    "test": "node scripts/check-pages.mjs && node scripts/check-backups.mjs && node scripts/check-enquiries.mjs && node scripts/check-owner.mjs && node scripts/check-conversion.mjs",
     "dev": "node scripts/prebuild.mjs && vite",
     "build": "node scripts/prebuild.mjs && node scripts/build-llms.mjs && vite build && node scripts/build-static-routes.mjs && node scripts/legacy-redirects.mjs && node scripts/prerender.mjs",
     "lint": "oxlint src",

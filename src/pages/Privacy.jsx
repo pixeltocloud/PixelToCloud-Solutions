@@ -11,7 +11,7 @@ export default function Privacy() {
           <p className="ag-eye">Legal</p>
           <h1 className="ag-ink">Privacy Policy</h1>
           <LegalNotice />
-          <p className="ag-lead">Last updated: November 24, 2026</p>
+          <p className="ag-lead">Last updated: December 20, 2026</p>
         </div>
       </section>
       <section className="ag-sheet cream">
@@ -36,9 +36,8 @@ export default function Privacy() {
           </ul>
           <h2>Accounts</h2>
           <p>
-            Account records are stored in Supabase. We do not store passwords. Phone sign-in uses a short-lived code sent by text,
-            and Google sign-in shares the name and verified email Google provides. You can update your profile after you
-            sign in. Each person can read and update only their own profile.
+            You can request a quote, consultation or website review without a client account. Our team uses a
+            separate account to manage enquiries. We keep follow-up dates, project values and a history of notes.
           </p>
           <h2>Form processing</h2>
           <p>
@@ -52,12 +51,16 @@ export default function Privacy() {
             sends Google your approximate location, device and browser details, and the pages you view; we do not sell
             this data or use it for advertising. Analytics is skipped if your browser sends Do Not Track, and you can
             block it with Google&apos;s opt-out add-on or by blocking cookies. Theme preference may be stored in localStorage on your device.
-            Sign-in keeps a session in the browser so you stay signed in.
+            When analytics is enabled we may store a broad referral channel in your browser tab and attach it to
+            your enquiry. We measure form starts and whether a form was left unfinished without sending form contents
+            to Analytics.
           </p>
           <h2>Data retention</h2>
           <p>
-            Inquiry emails are retained as needed to manage conversations and business records, then deleted or archived
-            according to our internal practices.
+            We keep enquiries and related emails while following up or managing a customer relationship and for
+            business records as needed. Archiving removes a record from the active list but does not delete it.
+            Our daily database snapshots rotate after 14 days. Separate exports may also contain your information.
+            To request a copy, correction or deletion of your information, use the address below.
           </p>
           <h2>Contact</h2>
           <p>

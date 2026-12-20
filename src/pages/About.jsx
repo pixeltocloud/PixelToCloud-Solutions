@@ -1,7 +1,8 @@
 import { websiteGuarantee } from '../data/guarantee.js'
 import { Link } from 'react-router-dom'
 import IndustrySlider from '../components/about/IndustrySlider'
-import Seo from '../components/seo/Seo'
+import './StudioResources.css'
+import Seo, { breadcrumb, organization } from '../components/seo/Seo'
 import { CtaBand } from '../components/site/blocks'
 import { brand } from '../config/brand'
 import { founders, contact } from '../data/founders'
@@ -9,7 +10,7 @@ import { founders, contact } from '../data/founders'
 const studioFlow = [
   {
     title: 'Conversation',
-    text: `You talk with Pankaj and Rusmeen. Offices in ${contact.location}. Calls follow India time, including for clients in the US and the UAE.`,
+    text: `You talk with Pankaj and Rusmeen. Our studio is in Alwar, Rajasthan. Calls follow India time, including for clients in the US and the UAE.`,
     kind: 'people',
   },
   {
@@ -34,16 +35,42 @@ const studioFlow = [
 export default function About() {
   return (
     <div className="ag ag-page">
-      <Seo title={`About PixelToCloud: web and software studio in Alwar, Rajasthan | ${brand.name}`} description="PixelToCloud Solutions is a GST-registered web and software studio in Alwar, Rajasthan, founded by Pankaj Gupta and Rusmeen, working with businesses across India and abroad." path="/about" />
+      <Seo title={`About PixelToCloud: web and software studio in Alwar, Rajasthan | ${brand.name}`} description="PixelToCloud Solutions is a GST-registered web and software studio in Alwar, Rajasthan, founded by Pankaj Gupta and Rusmeen, working with businesses across India and abroad." path="/about"
+        schema={breadcrumb([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])}
+      />
       <section className="ag-hero">
         <div className="ag-wrap">
           <p className="ag-eye">About PixelToCloud</p>
           <h1>A studio you can call.</h1>
-          <p className="ag-lead">Every small business we take on should be findable, able to scale, and able to convert. Pankaj Gupta and Rusmeen do the work themselves.</p>
+          <p className="ag-lead">Pankaj Gupta and Rusmeen design websites and build business software from Alwar, Rajasthan. Talk to us in Hindi or English.</p>
           <div className="ag-actions">
             <Link className="ag-btn ag-btn-light" to={brand.primaryHref}>{brand.primaryCta}</Link>
             <Link className="ag-btn ag-btn-ghost" to="/contact">Contact us</Link>
           </div>
+        </div>
+      </section>
+      <section className="ag-sheet" aria-labelledby="studio-resources">
+        <div className="ag-wrap">
+          <h2 id="studio-resources">PixelToCloud Solutions</h2>
+          <p>{organization.address.streetAddress}, <Link to="/locations/alwar">Alwar, Rajasthan</Link> {organization.address.postalCode} · GSTIN {organization.vatID}</p>
+          <p className="studio-links">
+            <a href={`tel:${contact.whatsapp}`}>{contact.whatsapp}</a>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <Link to="/locations">Service areas</Link>
+            <Link to="/work">Client websites</Link>
+          </p>
+          <p>Open either document to print or save as PDF. Both include English and <span lang="hi">हिन्दी</span>.</p>
+          <ul className="studio-files">
+            {[
+              ['company-profile', 'Company profile', 'कंपनी परिचय'],
+              ['service-brochure', 'Service brochure', 'हमारी सेवाएँ'],
+            ].map(([file, name, hindi]) => (
+              <li key={file}>
+                <a href={`/${file}.html`}>{name} / <span lang="hi">{hindi}</span></a>
+                <a href={`/${file}.html`} download>Download<span className="sr-only"> {name}</span> HTML</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <section className="ag-sheet cream" aria-labelledby="studio-flow-title">
@@ -59,7 +86,7 @@ export default function About() {
                   {step.kind === 'people' ? (
                     <div className="studio-flow-people">
                       {founders.map((person) => (
-                        <img
+                        <img loading="lazy" decoding="async"
                           key={person.name}
                           src={person.image}
                           alt={person.name}
@@ -71,7 +98,7 @@ export default function About() {
                     </div>
                   ) : null}
                   {step.kind === 'shot' ? (
-                    <img src={step.image} alt={step.alt} width="960" height="640" />
+                    <img loading="lazy" decoding="async" src={step.image} alt={step.alt} width="960" height="640" />
                   ) : null}
                   {step.kind === 'scope' ? (
                     <div className="studio-flow-board">
@@ -110,7 +137,7 @@ export default function About() {
             {founders.map((person) => (
               <article key={person.name} className="founder-card">
                 <div className="founder-card-media">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={person.image}
                     alt={`${person.name}, ${person.role}`}
                     width="960"

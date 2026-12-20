@@ -1,3 +1,4 @@
+import { isAuthConfigured } from '../lib/supabase/client'
 import { websiteGuarantee } from '../data/guarantee.js'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
@@ -12,6 +13,7 @@ export default function Login() {
   const redirectTo = safeRedirect(params.get('redirect') || params.get('next'))
   const { user, loading } = useAuth()
 
+  if (!isAuthConfigured()) return <Navigate to="/contact/" replace />
   if (!loading && user) return <Navigate to={redirectTo} replace />
 
   return (

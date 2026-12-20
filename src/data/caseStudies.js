@@ -66,23 +66,19 @@ const legacyStudies = [
     built:
       'Fast, accessible clinical platforms with clear guidance, calendar booking, WhatsApp confirmations, and recovery resources.',
     outcome:
-      'Sub-second mobile loading speed ensures patients in urgent need can book a confirmed consultation in under 60 seconds with zero friction.',
+      'Patients can request an appointment, receive a WhatsApp confirmation and find emergency contact details.',
     accent: '#047857',
     coverImage: '/image/work/harish-renova.svg',
     visual: { type: 'clinical', primary: '#047857', secondary: '#15803d' },
     mockup: {
       url: 'Clinic site',
       kpis: [
-        { value: '1-Tap Slot', label: 'Real-Time Calendar Sync', color: '#047857' },
-        { value: 'Instant', label: 'WhatsApp Confirmation Dispatch', color: '#15803d' },
+        { value: 'Booking', label: 'Real-Time Calendar Sync', color: '#047857' },
+        { value: 'WhatsApp', label: 'WhatsApp Confirmation Dispatch', color: '#15803d' },
       ],
-      footer: 'Emergency Clinical Helpline · 24/7 Available',
+      footer: 'Emergency contact routing',
     },
-    quote: {
-      text: 'PixelToCloud built a specialized, highly responsive oncology website for Harish Renova Cancer Center. Patient consultation bookings, emergency contact routing, and medical information are presented seamlessly with sub-second mobile loading speed. Truly exceptional work!',
-      author: 'Dr. Neeraj Kumar Rathee',
-      role: 'Oncologist, Harish Renova Cancer Center',
-    },
+    quote: null,
   },
   {
     slug: 'saini-handicrafts',
@@ -107,23 +103,19 @@ const legacyStudies = [
     built:
       'A bespoke storefront combining editorial storytelling, high-resolution zoom, multi-currency conversion, and commission inquiries.',
     outcome:
-      'Direct commission workflows and interactive material inspection generated a measurable surge in overseas inquiries and custom orders.',
+      'Visitors can inspect materials, compare prices in four currencies and enquire about a custom piece.',
     accent: '#b45309',
     coverImage: '/image/work/saini-handicrafts.svg',
     visual: { type: 'commerce', primary: '#b45309', secondary: '#0369a1' },
     mockup: {
       url: 'Shop site',
       kpis: [
-        { value: '360° Zoom', label: 'High-Res Canvas Inspector', color: '#b45309' },
+        { value: 'Zoom', label: 'High-Res Canvas Inspector', color: '#b45309' },
         { value: 'Multi-Currency', label: 'USD · INR · EUR · GBP Localized', color: '#0369a1' },
       ],
       footer: 'Custom Commission Studio & Artisan Sourcing',
     },
-    quote: {
-      text: 'PixelToCloud created a detailed, high-converting shopping website for Saini Handicrafts. Their creative visual ideas, custom product showcases, and crafting storytelling perfectly captured our artisanal brand. The smooth checkout experience has significantly boosted our sales!',
-      author: 'Jyoti Saini',
-      role: 'Founder, Saini Handicrafts',
-    },
+    quote: null,
   },
   {
     slug: 'nebula-3d',
@@ -138,7 +130,7 @@ const legacyStudies = [
     liveUrl: null,
     techStack: ['Three.js', 'WebGL', 'Custom shaders', 'PBR materials'],
     features: [
-      '60 FPS browser rendering',
+      'Interactive browser rendering',
       'PBR material controls',
       'Orbit, pan, and zoom',
       'Zero-plugin compatibility',
@@ -146,16 +138,16 @@ const legacyStudies = [
     challenge:
       'Traditional web-based product configurators and 3D visualizers often struggle with sluggish frame rates, heavy asset download sizes, and clunky mobile touch interaction.',
     built:
-      'A WebGL and Three.js engine with 60 FPS rendering, PBR materials, studio lighting, and CAD-like orbit, pan, and zoom—zero plugins required.',
+      'A WebGL and Three.js engine with interactive rendering, PBR materials, studio lighting, and CAD-like orbit, pan, and zoom—zero plugins required.',
     outcome:
-      'Buttery-smooth 60 FPS product visualization across desktop and mobile with zero-plugin browser compatibility.',
+      'Viewers can rotate a model, zoom in and adjust its materials in the browser.',
     accent: '#4338ca',
     coverImage: '/image/work/nebula-3d.svg',
     visual: { type: 'webgl', primary: '#4338ca', secondary: '#0369a1' },
     mockup: {
       url: 'Lab demo',
       kpis: [
-        { value: '60 FPS', label: 'Hardware-Accelerated WebGL', color: '#4338ca' },
+        { value: 'Interactive', label: 'Hardware-Accelerated WebGL', color: '#4338ca' },
         { value: 'PBR', label: 'Real-Time Material Shaders', color: '#0369a1' },
       ],
       footer: 'Orbit · Pan · Zoom · Wireframe Toggle',
@@ -183,3 +175,7 @@ export const trustClients = [
 export function getCaseStudy(slug) {
   return caseStudies.find((study) => study.slug === slug && study.listed !== false)
 }
+
+export const publicProjects = caseStudies.filter(
+  (study) => study.listed !== false && study.liveUrl && study.slug !== 'pixeltocloud-agency',
+)
