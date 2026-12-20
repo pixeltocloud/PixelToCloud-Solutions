@@ -17,6 +17,7 @@ export default defineConfig({
     modulePreload: { polyfill: false },
     target: 'es2020',
     rollupOptions: {
+      input: ['index.html', 'leads/index.html'],
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/preact')) return 'preact'

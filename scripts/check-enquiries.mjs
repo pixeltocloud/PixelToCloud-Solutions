@@ -127,6 +127,48 @@ try {
   assert.equal(await p.evaluate(()=>window.events.length),events.length)
   assert.deepEqual(errors,[])
   console.log('Validation, rejection, retry, success, tracking and opt-out passed')
+  const owner = await browser.newPage()
+  owner.setDefaultTimeout(8000)
+  owner.on('pageerror',e=>errors.push(e.message))
+  await owner.setViewport({width:375,height:750})
+  await owner.setRequestInterception(true)
+  const lead = {id:'test',stage:'New',revision:0,fields:{name:'Sample lead'},notes:'Draft',created_at:new Date().toISOString(),state:'accepted',attempts:1,page:'/contact/'}
+  let update
+  owner.on('request',r=>{
+    if(r.url().startsWith(base)) return r.continue()
+    const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*'}
+    if(r.method()==='OPTIONS') return r.respond({headers,status:204})
+    const path=new URL(r.url()).pathname
+    let result
+    if(path.endsWith('/token')) result={access_token:'mock',refresh_token:'mock',expires_in:3600,user:{id:'owner'}}
+    else if(path.endsWith('/owner_leads')) result=[lead]
+    else if(path.endsWith('/owner_update_lead')) {update=JSON.parse(r.postData());result=1}
+    else if(path.endsWith('/logout')) result={}
+    else return r.abort()
+    return r.respond({headers,contentType:'application/json',body:JSON.stringify(result)})
+  })
+  await owner.goto(base+'leads/')
+  await owner.waitForSelector('[name=email]')
+  await owner.type('[name=email]','owner@example.com')
+  await owner.type('[name=password]','mock')
+  await owner.click('button')
+  await owner.waitForSelector('.summary')
+  await owner.click('.summary')
+  assert.equal(await owner.$eval('textarea',el=>el.value),'Draft')
+  await owner.select('[name=stage]','Qualified')
+  await owner.type('textarea',' notes')
+  await owner.click('form button')
+  await owner.waitForFunction(()=>document.body.innerText.includes('Saved'))
+  assert.equal(update.p_stage,'Qualified')
+  assert.ok(update.p_notes.includes('notes'))
+  assert.equal(update.p_revision,0)
+  assert.ok(await owner.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await owner.type('[type=search]','unmatched')
+  await owner.waitForFunction(()=>!document.querySelector('.summary'))
+  await owner.click('header button')
+  await owner.waitForSelector('[name=password]')
+  assert.deepEqual(errors,[])
+  console.log('Owner inbox mock login, review, update, search, mobile width and logout passed')
 } finally {
   await browser?.close()
   await server.close()

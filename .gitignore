@@ -13,3 +13,4 @@ dist/
 AUDIT_*
 WEBSITE_AUDIT_*
 
+supabase/.temp/
