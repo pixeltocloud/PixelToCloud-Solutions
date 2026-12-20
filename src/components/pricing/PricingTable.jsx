@@ -1,3 +1,4 @@
+import { websiteGuarantee } from '../../data/guarantee.js'
 import { Link } from 'react-router-dom'
 import { carePlan, currencies, formatPrice, packages } from '../../data/pricing'
 import { useCurrency } from '../../lib/currency'
@@ -50,7 +51,7 @@ export default function PricingTable({ names = {}, ctaHref = '/contact#project-i
       </ul>
       <p className="pricing-note">
         {carePlan.text} {formatPrice(carePlan.price[currency], currency)} a month.
-        {' '}For fixed-scope websites, the 7-day money-back guarantee starts when your content is ready. You own the code and domain.
+        {' '}{websiteGuarantee} You own the code and domain.
         {currency === 'INR' ? ' Prices exclude GST if applicable.' : ' Paid by card or bank transfer.'}
       </p>
     </div>

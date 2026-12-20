@@ -1,3 +1,4 @@
+import { websiteGuarantee } from '../data/guarantee.js'
 import { Link } from 'react-router-dom'
 import GoogleCheckForm from '../components/forms/GoogleCheckForm'
 import Seo from '../components/seo/Seo'
@@ -23,13 +24,13 @@ const included = [
   { title: 'AI automation', text: 'A WhatsApp assistant that answers common patient questions, books appointments and sends visit reminders automatically.' },
   { title: 'More reviews', text: 'A review-request QR card for the front desk and a short link to send after each visit.' },
   { title: 'Patient data handled with care', text: 'Consent checkbox and privacy notice on every form, ahead of India’s data protection rules.' },
-  { title: 'Yours to keep', text: 'You own the domain and the code. The seven-day guarantee applies to fixed-scope websites once content is ready.' },
+  { title: 'Yours to keep', text: `You own the domain and the code. ${websiteGuarantee}` },
 ]
 
 const steps = [
   { b: '1', h: 'Free check', p: 'We show where your clinic ranks today, your reviews against nearby clinics, and what patients see when they search your name.' },
   { b: '2', h: 'Agree the scope', p: 'Pick a package. We list the pages, photos and details we need from you.' },
-  { b: '3', h: 'Launch in 7 days', p: 'Review the site on a private link, ask for changes, then go live.' },
+  { b: '3', h: 'Approve and launch', p: 'Review the site on a private link, ask for changes, then go live.' },
 ]
 
 export default function Clinics() {

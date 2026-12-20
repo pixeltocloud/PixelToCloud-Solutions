@@ -1,3 +1,4 @@
+import { websiteGuarantee } from './guarantee.js'
 export const servicePages = [
   {
     slug: 'web-development',
@@ -15,7 +16,7 @@ export const servicePages = [
       'CMS or content editing when the team will publish after launch.',
       'Handover of the code, plus a 30-day warranty on a focused build.',
     ],
-    engagement: 'A focused site with the scope fixed first can launch within 7 days. Larger redesigns are scheduled in milestones.',
+    engagement: `${websiteGuarantee} Larger redesigns are scheduled in milestones.`,
     related: ['pixeltocloud-agency', 'saini-handicrafts', 'harish-renova'],
   },
   {
@@ -396,7 +397,7 @@ export const faqGroups = [
     items: [
       {
         q: 'Is every project delivered in 7 days?',
-        a: 'The guarantee covers fixed-scope websites. Once we agree on scope and your content is ready, we launch within 7 days or return your payment. Applications, larger builds and infrastructure work follow separate schedules.',
+        a: `${websiteGuarantee} Applications, larger builds and infrastructure work follow separate schedules.`,
       },
     ],
   },

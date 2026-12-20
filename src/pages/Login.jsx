@@ -1,3 +1,4 @@
+import { websiteGuarantee } from '../data/guarantee.js'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
 import LoginCard from '../components/auth/LoginCard'
@@ -25,7 +26,7 @@ export default function Login() {
               Follow a project from the first enquiry through launch. You keep the code when it is done.
             </p>
             <ul className="login-notes" aria-label="Why sign in">
-              <li>Fixed-scope websites launch within 7 days once content is ready or your payment is returned.</li>
+              <li>{websiteGuarantee}</li>
               <li>Offices in Gurugram and Alwar.</li>
               <li>RegisterBizTax · Harish Renova · Saini Handicrafts · Revital Physiocare</li>
             </ul>

@@ -1,3 +1,4 @@
+import { websiteGuarantee } from '../data/guarantee.js'
 import { Link, useParams } from 'react-router-dom'
 import Seo, { breadcrumb, faqSchema } from '../components/seo/Seo'
 import { ContactBand, Price, WhatsAppIcon, whatsappHref } from '../components/site/px'
@@ -30,8 +31,8 @@ function faqFor(place) {
     {
       q: `How much does a website cost in ${where}?`,
       a: intl
-        ? 'Business websites start at $299, launched in 7 days once the content is ready. You get a fixed written quote first and you own the website and domain.'
-        : 'Business websites start at ₹9,999, launched in 7 days once the content is ready. Online stores start at ₹24,999 and custom software at ₹49,999. You get a fixed written quote first.',
+        ? `Business websites start at $299. ${websiteGuarantee} You get a fixed written quote first and you own the website and domain.`
+        : `Business websites start at ₹9,999. ${websiteGuarantee} Online stores start at ₹24,999 and custom software at ₹49,999. You get a fixed written quote first.`,
     },
     {
       q: `Can you help my business show up on Google in ${where}?`,
@@ -59,7 +60,7 @@ export default function Location() {
     : `Website design, software and digital marketing in ${place.name} | PixelToCloud`
   const description = place.type === 'country'
     ? `PixelToCloud builds websites, custom software, apps and WhatsApp automation for businesses in ${place.name}. Websites from $299, fixed quotes, ${place.currency} invoicing.`
-    : `Website design, SEO, Google Business Profile, social media, WhatsApp automation and software for businesses in ${label}. Websites from ₹9,999, launched in 7 days.`
+    : `Website design, SEO, Google Business Profile, social media, WhatsApp automation and software for businesses in ${label}. Websites from ₹9,999.`
 
   return (
     <>

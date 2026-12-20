@@ -1,6 +1,7 @@
+import { websiteGuarantee } from './guarantee.js'
 export const openingOffer = {
   line: (price) => `Websites from ${price}`,
-  note: 'Fixed-scope websites launch within 7 days once your content is ready or your payment is returned.',
+  note: websiteGuarantee,
 }
 
 export const coupons = [

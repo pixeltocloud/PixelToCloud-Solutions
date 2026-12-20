@@ -1,3 +1,4 @@
+import { websiteGuarantee } from '../src/data/guarantee.js'
 /** Writes public/llms.txt, a plain summary of the business for AI assistants, from the site data. */
 import fs from 'node:fs'
 import { serviceGroups, celebrationItems, monthlyPlans } from '../src/data/offerings.js'
@@ -7,7 +8,7 @@ import { products } from '../src/data/products.js'
 import { clientSites } from '../src/data/clientSites.js'
 
 const inr = (n) => '₹' + n.toLocaleString('en-IN')
-let t = '# PixelToCloud Solutions\n\n> Web and software studio in Alwar, Rajasthan, India (GSTIN 08CSRPA1400M1ZS). We build websites, online stores, custom software and mobile apps, set up WhatsApp automation and AI chatbots, and handle SEO, Google Business Profile, social media, ads, logo design, videos and digital wedding invitations for businesses in all of India and abroad. Fixed written quotes, websites launched in 7 days, and the client owns the website and domain.\n\n'
+let t = '# PixelToCloud Solutions\n\n> Web and software studio in Alwar, Rajasthan, India (GSTIN 08CSRPA1400M1ZS). We build websites, online stores, custom software and mobile apps, set up WhatsApp automation and AI chatbots, and handle SEO, Google Business Profile, social media, ads, logo design, videos and digital wedding invitations for businesses in all of India and abroad. Clients receive written quotes and own their website and domain. ' + websiteGuarantee + '\n\n'
 t += 'Contact: WhatsApp or call +91 82193 52124, email contact@pixeltocloud.com. Hours: Monday to Sunday, 9 am to 7 pm IST. Address: Ram Mandir, 30 Beegha, Shalimar, Alwar, Rajasthan 301001, India.\n\n'
 t += '## Website packages (one-time)\n\n' + packages.map((p) => `- ${p.name}: ${inr(p.price.INR)} in India, $${p.price.USD} outside India. ${p.summary.replace('{business}', 'Business')}`).join('\n') + '\n\n'
 t += '## Monthly plans\n\n' + monthlyPlans.map((p) => `- ${p.name}: ${inr(p.price.INR)} a month. ${p.text}`).join('\n') + '\n\n'

@@ -3,12 +3,20 @@ import fs from 'node:fs'
 import { preview } from 'vite'
 import puppeteer from 'puppeteer-core'
 import { Launcher } from 'chrome-launcher'
+import { websiteGuarantee } from '../src/data/guarantee.js'
 
 const urls = [...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)]
 for (const [, url] of urls) {
   const file = '.' + new URL(url).pathname.replace(/\/$/, '') + '/index.html'
   const html = fs.readFileSync(file, 'utf8')
   assert.match(html, /<h1[ >]/, file)
+  if (['/', '/work/', '/about/', '/pricing/', '/schools/', '/faq/'].includes(new URL(url).pathname)) {
+    assert.ok(html.includes(websiteGuarantee), 'Missing standard guarantee in ' + file)
+  }
+  if (new URL(url).pathname === '/schools/') {
+    assert.match(html, /<link rel="canonical" href="https:\/\/pixeltocloud\.com\/schools\/"/)
+    assert.match(html, /<h1[^>]*>[^<]*school/i)
+  }
   assert.doesNotMatch(html, /quoted by AI assistants|launch within 7 days or your money back|websites go live within 7 days or your money back/i, file)
 }
 console.log('Static headings checked', urls.length)

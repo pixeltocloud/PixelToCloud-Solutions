@@ -33,7 +33,9 @@ export default function BusinessLanding({ slug }) {
           <h1 id="biz-title">{page.title}</h1>
           <p className="ag-lead">{page.lead}</p>
           <p className="biz-service">
-            We build websites, software, apps and AI automation to fit each business’s needs, and do SEO so more customers find you on Google.
+            {page.slug === 'schools'
+              ? 'Parents can check eligibility, fees and bus routes before requesting a campus visit. Your admissions team can track each enquiry through to enrolment.'
+              : 'We build websites, software, apps and AI automation to fit each business’s needs, and do SEO so more customers find you on Google.'}
           </p>
           <div className="ag-actions">
             <a className="ag-btn ag-btn-light" href="#google-check">Get a free Google check</a>
@@ -44,6 +46,19 @@ export default function BusinessLanding({ slug }) {
           </div>
         </div>
       </section>
+
+      {page.slug === 'schools' && (
+        <section className="ag-sheet cream" aria-labelledby="admissions-title">
+          <div className="ag-wrap">
+            <header className="ag-section-head">
+              <h2 id="admissions-title">What parents need before applying</h2>
+              <p>For each class, publish the age cut-off, application dates, fee breakdown and documents required. Give families a clear route to ask about transport or schedule a visit.</p>
+              <p>Start with a short enquiry asking for the class, preferred visit date and a parent’s contact details. Save document collection for the formal application.</p>
+            </header>
+            <Link className="px-link" to="/start-project">Discuss your admissions process</Link>
+          </div>
+        </section>
+      )}
 
       <section className="ag-sheet" id="google-check" aria-labelledby="biz-check-title">
         <div className="ag-wrap clinics-check">

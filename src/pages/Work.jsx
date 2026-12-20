@@ -1,3 +1,4 @@
+import { websiteGuarantee } from '../data/guarantee.js'
 import { Link } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
 import { CtaBand } from '../components/site/blocks'
@@ -77,7 +78,7 @@ export default function Work() {
           text: stage.summary,
           detail: stage.deliverable,
         }))}
-        note="A focused website with a fixed scope launches within 7 days, or that payment is returned. Applications, mobile products, and infrastructure use their own milestone schedule. Published case studies took between 2 and 8 weeks because the scope was larger."
+        note={`${websiteGuarantee} Applications, mobile products, and infrastructure use their own milestone schedule. Published case studies took between 2 and 8 weeks because the scope was larger.`}
       />
 
       <section className="ag-sheet" aria-labelledby="work-studies-title">

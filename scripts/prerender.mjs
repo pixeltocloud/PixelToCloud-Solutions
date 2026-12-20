@@ -1,12 +1,11 @@
 /**
  * Prerender: opens every page in headless Chrome and saves the finished HTML into the
- * deployed index.html files. Search engines and AI crawlers (ChatGPT, Claude, Perplexity),
- * which do not run JavaScript, then see the real page content and structured data.
- *
- * Runs after build-static-routes.mjs. If Chrome is not installed, it prints a warning and
- * leaves the pages as they are, so the build never fails because of it.
+ * deployed index.html files so crawlers can read the content without running JavaScript.
+ * A release requires every public app route to render successfully.
  */
 import fs from 'node:fs'
+import puppeteer from 'puppeteer-core'
+import { Launcher } from 'chrome-launcher'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -17,19 +16,8 @@ const rootDir = path.resolve(__dirname, '..')
 const port = 4391
 const base = `http://127.0.0.1:${port}`
 
-let puppeteer
-let chromePath
-try {
-  puppeteer = (await import('puppeteer-core')).default
-  const { Launcher } = await import('chrome-launcher')
-  chromePath = Launcher.getInstallations()[0]
-} catch {
-  // handled below
-}
-if (!puppeteer || !chromePath) {
-  console.warn('Prerender skipped: Chrome or puppeteer-core not found. Pages still work, but crawlers see less content.')
-  process.exit(0)
-}
+const chromePath = Launcher.getInstallations()[0]
+if (!chromePath) throw new Error('Prerender requires Chrome. Install Chrome before building.')
 
 const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf-8')
 const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)]
@@ -93,7 +81,7 @@ try {
           jsonld: document.getElementById('ptc-jsonld')?.textContent || '',
         }
       })
-      if (!data.root || data.root.length < 500) throw new Error('page rendered almost nothing')
+      if (!data.root || !/<h1[ >]/.test(data.root)) throw new Error('missing rendered page heading')
 
       const file = path.join(rootDir, routePath.replace(/^\//, ''), 'index.html')
       let html = fs.readFileSync(file, 'utf-8')
@@ -139,3 +127,4 @@ function isCountry(routePath) {
 }
 
 console.log(`Prerendered ${done} pages${failed ? `, ${failed} failed` : ''}.`)
+if (!done || failed) process.exitCode = 1

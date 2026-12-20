@@ -1,3 +1,4 @@
+import { websiteGuarantee } from '../data/guarantee.js'
 import { Link } from 'react-router-dom'
 import Seo from '../components/seo/Seo'
 import { brand } from '../config/brand'
@@ -53,7 +54,7 @@ export default function Home() {
             </div>
             <ul className="px-facts">
               <li><Link className="px-link" to="/pricing">Websites from ₹9,999</Link></li>
-              <li>Fixed-scope websites launch within 7 days of content readiness or your payment is returned. <Link className="px-link" to="/faq">See details</Link></li>
+              <li>{websiteGuarantee} <Link className="px-link" to="/faq">See details</Link></li>
               <li>You own the website and the domain</li>
             </ul>
           </div>

@@ -1,3 +1,4 @@
+import { websiteGuarantee } from '../data/guarantee.js'
 import { Link } from 'react-router-dom'
 import IndustrySlider from '../components/about/IndustrySlider'
 import Seo from '../components/seo/Seo'
@@ -25,7 +26,7 @@ const studioFlow = [
   },
   {
     title: 'Handover',
-    text: 'You keep the repository, domain, and server credentials. A focused website launches in 7 days, or that payment is returned, with a 30-day warranty.',
+    text: `You keep the repository, domain and server credentials. ${websiteGuarantee} We include a 30-day warranty.`,
     kind: 'handover',
   },
 ]

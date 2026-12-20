@@ -1,3 +1,4 @@
+import { websiteGuarantee } from './guarantee.js'
 // Landing pages for each kind of business we reach out to. Each one is linked
 // from outreach messages, e.g. pixeltocloud.com/restaurants.
 // Keep every claim true: no invented results, client counts or ranking promises.
@@ -5,7 +6,7 @@
 const sharedSteps = [
   { b: '1', h: 'Free Google check', p: 'We look at what customers see when they search for your business, what is missing, and what is costing you enquiries. You get a one-page report within one working day.' },
   { b: '2', h: 'Agree the plan', p: 'We suggest what to build: a website, software, an app, AI automation, SEO, or a mix. You pick what fits your budget, with a fixed price before we start.' },
-  { b: '3', h: 'Launch and grow', p: 'Fixed-scope websites launch within 7 days once your content is ready or your payment is returned. Software and apps follow a separate schedule. You own the domain and code.' },
+  { b: '3', h: 'Launch and grow', p: `${websiteGuarantee} Software and apps follow a separate schedule. You own the domain and code.` },
 ]
 
 export const businessPages = [
