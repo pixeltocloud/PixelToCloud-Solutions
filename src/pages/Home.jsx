@@ -50,7 +50,6 @@ export default function Home() {
               <a className="px-btn px-btn-whatsapp" href={whatsappHref('Hi PixelToCloud, I would like a quote for my business.')} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon /> Get a quote on WhatsApp
               </a>
-
             </div>
             <ul className="px-facts">
               <li><Link className="px-link" to="/pricing">Websites from ₹9,999</Link></li>

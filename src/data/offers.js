@@ -1,6 +1,6 @@
 export const openingOffer = {
   line: (price) => `Websites from ${price}`,
-  note: 'Scope is confirmed before work begins. Launch within 7 days or your money back.',
+  note: 'Fixed-scope websites launch within 7 days once your content is ready or your payment is returned.',
 }
 
 export const coupons = [

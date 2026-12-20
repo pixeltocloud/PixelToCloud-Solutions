@@ -28,7 +28,9 @@ export default function GoogleCheckForm({
     setMessage('')
     const business = String(data.get('business') || '').trim()
     const phone = String(data.get('phone') || '').trim()
-    if (!business || !data.get('city').trim() || !data.get('name').trim() ||
+    const city = String(data.get('city') || '').trim()
+    const name = String(data.get('name') || '').trim()
+    if (!business || !city || !name ||
         !/^\+?[\d ().-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, ''))) {
       setStatus('error')
       setMessage('Enter your business, city, name and a phone number with 7 to 15 digits.')
@@ -40,8 +42,8 @@ export default function GoogleCheckForm({
         requestType: 'Free Google check',
         businessType,
         business,
-        city: data.get('city'),
-        name: data.get('name'),
+        city,
+        name,
         phone,
         email: data.get('email') || '',
         consent: data.get('consent') ? 'Yes' : 'No',

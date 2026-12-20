@@ -56,7 +56,7 @@ export const studioTimeline = [
 
 export const agencyStats = [
   { value: '50+', label: 'Shipped systems' },
-  { value: '7 days', label: 'Or 100% money back' },
+  { value: '7 days', label: 'For fixed-scope websites once content is ready' },
   { value: '100%', label: 'IP ownership' },
   { value: '30-day', label: 'Launch warranty' },
 ]

@@ -166,7 +166,7 @@ export const servicePages = [
   {
     slug: 'seo',
     title: 'Search engine optimisation',
-    lede: 'Pages written for the searches your customers make, so Google and AI assistants can understand and recommend you.',
+    lede: 'We research what your customers search for and build pages that answer their questions about your services.',
     problems: [
       'The site appears for your name but not for what you sell.',
       'Every service is crammed onto one page.',
@@ -396,7 +396,7 @@ export const faqGroups = [
     items: [
       {
         q: 'Is every project delivered in 7 days?',
-        a: 'No. A focused build with the scope fixed first launches within 7 days, or that payment is returned. Applications, mobile products, and infrastructure work use their own schedule. Published case studies took longer than 7 days because their scope was larger.',
+        a: 'The guarantee covers fixed-scope websites. Once we agree on scope and your content is ready, we launch within 7 days or return your payment. Applications, larger builds and infrastructure work follow separate schedules.',
       },
     ],
   },

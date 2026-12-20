@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "test": "node scripts/check-enquiries.mjs",
     "dev": "node scripts/prebuild.mjs && vite",
     "build": "node scripts/prebuild.mjs && node scripts/build-llms.mjs && vite build && node scripts/build-static-routes.mjs && node scripts/legacy-redirects.mjs && node scripts/prerender.mjs",
     "lint": "oxlint src",

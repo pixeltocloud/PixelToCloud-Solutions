@@ -28,7 +28,7 @@ export default function Pricing() {
         <div className="px-wrap">
           <div className="px-head">
             <h2 id="web-plans">Website packages</h2>
-            <p>One-time price. Launch in 7 days or your money back, once the content is ready.</p>
+            <p>One-time price. Fixed-scope websites launch within 7 days once your content is ready or your payment is returned.</p>
           </div>
           <div className="px-plans">
             {packages.map((plan) => (

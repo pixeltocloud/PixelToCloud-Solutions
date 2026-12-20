@@ -13,7 +13,7 @@ export const packages = [
       'One-page website, mobile first',
       'Google Business Profile clean-up',
       'WhatsApp and call buttons',
-      'Launch within 7 days',
+      'Fixed-scope launch within 7 days once content is ready',
     ],
   },
   {
@@ -21,7 +21,7 @@ export const packages = [
     name: 'Business',
     badge: 'Most chosen',
     price: { INR: 19999, USD: 699 },
-    summary: 'A full site built to rank on Google and be quoted by AI assistants.',
+    summary: 'A full website with dedicated service pages, FAQs and structured search information.',
     features: [
       '5–7 pages: team, services, gallery, FAQ, contact',
       'Enquiry or appointment form with WhatsApp confirmation',

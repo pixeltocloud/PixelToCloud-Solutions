@@ -29,7 +29,7 @@ export const routeSeo = {
     path: '/about',
     title: 'About the Founders | PixelToCloud',
     description:
-      'School friends Pankaj Gupta and Rusmeen help small businesses get online, be found, scale, and convert. Launch within 7 days, or your money back. Offices in Gurugram and Alwar.',
+      'Meet Pankaj Gupta and Rusmeen, the team behind PixelToCloud. Explore how we build websites and business software from Gurugram and Alwar.',
   },
   '/contact': {
     path: '/contact',
@@ -40,7 +40,7 @@ export const routeSeo = {
     path: '/clinics',
     title: 'Websites for Clinics and Doctors | PixelToCloud',
     description:
-      'Clinic websites that get doctors found on Google and in AI answers, with WhatsApp appointment requests. Launch in 7 days. Offices in Gurugram and Alwar.',
+      'Clinic websites with treatment pages, local search information and WhatsApp appointment requests. Ask for a free Google check.',
   },
   '/industries': {
     path: '/industries',

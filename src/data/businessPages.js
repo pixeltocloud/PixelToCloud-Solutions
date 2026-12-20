@@ -5,7 +5,7 @@
 const sharedSteps = [
   { b: '1', h: 'Free Google check', p: 'We look at what customers see when they search for your business, what is missing, and what is costing you enquiries. You get a one-page report within one working day.' },
   { b: '2', h: 'Agree the plan', p: 'We suggest what to build: a website, software, an app, AI automation, SEO, or a mix. You pick what fits your budget, with a fixed price before we start.' },
-  { b: '3', h: 'Launch and grow', p: 'Websites go live within 7 days or your money back. Software and apps follow an agreed timeline. You own the domain and the code.' },
+  { b: '3', h: 'Launch and grow', p: 'Fixed-scope websites launch within 7 days once your content is ready or your payment is returned. Software and apps follow a separate schedule. You own the domain and code.' },
 ]
 
 export const businessPages = [
@@ -18,7 +18,7 @@ export const businessPages = [
     title: 'Take orders directly, not only through apps.',
     lead: 'A fast menu website, WhatsApp ordering and a complete Google listing, so hungry customers find you, see your menu and order straight from you.',
     seoTitle: 'Websites and online ordering for restaurants and cafes | PixelToCloud',
-    seoDescription: 'Menu websites, WhatsApp ordering, Google listing and SEO for restaurants, cafes and sweet shops. Built in Alwar, launched in 7 days.',
+    seoDescription: 'Menu websites, WhatsApp ordering, Google listings and SEO for restaurants, cafes and sweet shops. Built in Alwar.',
     formLabel: 'Restaurant or shop name',
     formPlaceholder: 'e.g. Raj Tadka',
     searchExample: 'restaurants near me',
@@ -64,7 +64,7 @@ export const businessPages = [
     title: 'More admission enquiries, answered on time.',
     lead: 'A website that shows your courses, results and faculty, an enquiry form that reaches you on WhatsApp, and SEO so students find you when they search.',
     seoTitle: 'Websites and admission enquiry tools for coaching institutes | PixelToCloud',
-    seoDescription: 'Course pages, results, WhatsApp admission enquiries, fee reminders and SEO for coaching institutes. Built in Alwar, launched in 7 days.',
+    seoDescription: 'Course pages, results, WhatsApp admission enquiries, fee reminders and SEO for coaching institutes. Built in Alwar.',
     formLabel: 'Institute name',
     formPlaceholder: 'e.g. Bright Future Classes',
     searchExample: 'NEET coaching in Alwar',

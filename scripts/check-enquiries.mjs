@@ -7,14 +7,17 @@ import { Launcher } from 'chrome-launcher'
 const urls = [...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)]
 for (const [, url] of urls) {
   const file = '.' + new URL(url).pathname.replace(/\/$/, '') + '/index.html'
-  assert.match(fs.readFileSync(file, 'utf8'), /<h1[ >]/, file)
+  const html = fs.readFileSync(file, 'utf8')
+  assert.match(html, /<h1[ >]/, file)
+  assert.doesNotMatch(html, /quoted by AI assistants|launch within 7 days or your money back|websites go live within 7 days or your money back/i, file)
 }
 console.log('Static headings checked', urls.length)
 const server = await preview({preview: {host: '127.0.0.1', port: 0}})
 const base = server.resolvedUrls.local[0]
 let browser
 try {
-  browser = await puppeteer.launch({executablePath: Launcher.getInstallations()[0], headless: true})
+  browser = await puppeteer.launch({executablePath: Launcher.getInstallations()[0], headless: true,
+    args: process.env.GITHUB_ACTIONS ? ['--no-sandbox'] : []})
   const p = await browser.newPage()
   p.setDefaultTimeout(6000)
   const errors = []
@@ -71,6 +74,17 @@ try {
   await p.click(button)
   await p.waitForSelector('#google-check .is-error')
   assert.equal(calls,0)
+  for (const key of ['name','city']) {
+    await p.evaluate(key=>{
+      const form = document.querySelector('#google-check form')
+      const input = form.elements[key]
+      input.removeAttribute('name')
+      form.elements.phone.value = '1234567890'
+      form.requestSubmit()
+      input.name = key
+    },key)
+    assert.equal(calls,0)
+  }
   await p.focus('#google-check [name=phone]')
   await p.keyboard.press('Home')
   await p.keyboard.down('Shift')
