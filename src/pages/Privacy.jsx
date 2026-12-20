@@ -41,7 +41,8 @@ export default function Privacy() {
           </p>
           <h2>Form processing</h2>
           <p>
-            We save enquiries in a private Supabase database and send our team an email via FormSubmit at pixeltocloud@gmail.com.
+            We save enquiries in a private Supabase database before emailing the details to our team at
+            pixeltocloud@gmail.com through Resend. We may use FormSubmit for notifications when Resend is unconfigured.
             A temporary hash of network information helps limit spam. Do not submit passwords or highly
             sensitive secrets through the public form—we can execute an NDA before detailed technical discussion.
           </p>
