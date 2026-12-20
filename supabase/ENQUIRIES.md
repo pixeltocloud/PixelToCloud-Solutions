@@ -10,7 +10,7 @@ from ptc_private.enquiries
 order by created_at desc limit 100;
 ```
 
-The website confirms storage. Each minute the worker picks up to six pending records, with retry delays of 1, 3, 9 and 27 minutes. After five failed attempts, a record stays in needs_review. Accepted means FormSubmit acknowledged the request. Check Gmail by the UUID in the message body before retrying an uncertain delivery. A timeout after provider acceptance can produce duplicate mail.
+The website confirms storage. Each minute the worker picks up to three pending records with a 16-second timeout per request, with retry delays of 1, 3, 9 and 27 minutes. After five failed attempts, a record stays in needs_review. Accepted means FormSubmit acknowledged the request. Check Gmail by the UUID in the message body before retrying an uncertain delivery. A timeout after provider acceptance can produce duplicate mail.
 
 Check the scheduled job if pending rows accumulate:
 
