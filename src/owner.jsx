@@ -16,6 +16,14 @@ function Lead({row, replace, logout, today, duplicate}) {
   const [open,setOpen] = useState(false)
   const [msg,set] = useState('')
   const f = row.fields
+  async function confirmDelivery() {
+    if(!window.confirm('Only continue if you found this exact reference in Gmail. Mark delivery confirmed?')) return
+    try {
+      const {data,error}=await client.rpc('owner_confirm_mail',{p_id:row.id})
+      if(error || data!==true) throw error
+      replace({...row,state:'accepted'})
+    } catch {set('Unable to confirm. Refresh and check the current status.')}
+  }
   async function save(event) {
     event.preventDefault()
     const values = new FormData(event.currentTarget)
@@ -50,8 +58,12 @@ function Lead({row, replace, logout, today, duplicate}) {
           <dt>{k.replace(/([A-Z])/g,' $1')}</dt><dd>{String(v)}</dd>
         </div>)}</dl>
         {row.page==='/manual/' ? <p>Manual lead · No email sent</p> :
-          <p>Email · {row.state==='accepted'?'Provider accepted':row.state==='pending'?'Pending':'Needs review'} ({row.attempts} attempts)</p>}
+          <p>Email · {row.state==='accepted'?'Acknowledged or confirmed':row.state==='pending'?'Pending':'Needs review'} ({row.attempts} attempts)</p>}
         <small>{row.id}</small>
+        {row.state==='needs_review' && <div>
+          <p>Search Gmail including Spam for this reference before considering a resend.</p>
+          <button className="secondary" type="button" onClick={confirmDelivery}>I found this email</button>
+        </div>}
         <History entries={row.history || []}/>
       </section>
       <form onSubmit={save} onInput={()=>{if(msg==='Saved') set('')}}>

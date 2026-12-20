@@ -10,7 +10,11 @@ from ptc_private.enquiries
 order by created_at desc limit 100;
 ```
 
-The website confirms storage. Each minute the worker picks up to three pending records with a 16-second timeout per request, with retry delays of 1, 3, 9 and 27 minutes. After five failed attempts, a record stays in needs_review. Accepted means FormSubmit acknowledged the request. Check Gmail by the UUID in the message body before retrying an uncertain delivery. A timeout after provider acceptance can produce duplicate mail.
+The website confirms storage. Every minute pg_cron calls ptc_private.deliver_mail() as a top-level procedure.
+It commits up to two claims before making HTTP calls (25 seconds per call). Never run that procedure concurrently or inside a transaction.
+Interrupted claims enter manual review. FormSubmit retries only a rate-limit rejection. Uncertain responses go to review.
+For Resend, missing responses and server errors retry with a stable per-lead idempotency key. Automatic retry delays are 1, 3, 9 and 27 minutes.
+The dashboard lets the owner confirm a matching reference found in Gmail. Acceptance does not establish inbox placement.
 
 Check the scheduled job if pending rows accumulate:
 
@@ -23,20 +27,20 @@ order by start_time desc limit 10;
 After resolving the cause and checking the inbox, requeue one failed notification by replacing the placeholder with its id:
 
 ```sql
-update ptc_private.enquiries set state='pending', next_attempt=now(), attempts=0
+update ptc_private.enquiries set state='pending', next_attempt=now(), attempts=0, mail_result=null
 where id='<uuid>' and state='needs_review';
 ```
 
 ## Owner access
 
-Use Authentication → Users in the Supabase project to create the verified site owner with a unique password.
+Use First-time owner setup at /leads/ and confirm the email. Allow https://pixeltocloud.com/leads/ in Supabase Auth redirects. Never share the verification URL.
 The approved address is the business Gmail account in the owner migration. Keep confirmation enabled for public signups.
 Configure the Reset Password email template to include {{ .Token }} for the in-page recovery code.
 Sign in at /leads/, open Account security, add the displayed secret to an authenticator, verify the code and test a new session.
 Keep the authenticator recovery details in a password manager. Never put credentials in the static website.
 
 The 09:00 IST summary sends counts only when a verified owner exists and there is activity, a due item or a mail problem.
-It uses the same mail provider as lead alerts. Check the dashboard directly if the provider is down.
+It uses FormSubmit independently of the Resend setting. Check the dashboard directly if the provider is down.
 Manual entries do not trigger the website mail worker. CSV files contain private, unencrypted data.
 Source labels are browser-reported hints. Revenue is the sum of recorded won amounts for the filtered creation dates.
 
@@ -88,3 +92,33 @@ Restore only a matching completed archive. Decrypt with age -d -i on a trusted r
 against an isolated empty database containing the ptc_private schema. Compare record counts, UUIDs and revision history.
 Do not start notification jobs there. This table-level backup excludes auth and cron. Recreate application functions from
 the migrations during a full rebuild. Test before relying on a schedule.
+
+
+## Current off-site schedule
+
+The separate private lead-recovery repository runs a daily GitHub Actions workflow at 19:43 UTC (01:13 IST).
+It exports CRM data only, including history and delivery metadata. It excludes the temporary abuse hash, auth data,
+database credentials and scheduled jobs. Supabase encrypts before transfer using the operator's OpenPGP public key.
+The runner verifies the transport checksum and uploads a 30-day private artifact. The hourly mail check runs at minute 17.
+Check GitHub Actions notifications for failures and confirm that a recent artifact exists. Schedules can run late.
+
+On initial provisioning, generate a passphrase-protected OpenPGP RSA key with a dedicated encryption subkey.
+Set LEAD_ARCHIVE_TOKEN to 32 random bytes encoded in hex in the private repository only. Set the singleton
+ptc_private.archive_config row to the ASCII-armored public key and the lower-case SHA-256 hex digest of
+the exact token text. Rotate both sides together. No plaintext token or decryption key belongs in SQL or Git.
+
+Download the artifact from a successful workflow run, extract leads.gpg and run scripts/verify-recovery.ps1
+under the original Windows profile. Keep an additional protected key and passphrase copy in separate secure
+offline locations. A DPAPI file alone cannot be recovered on a replacement computer. For disaster recovery use
+an isolated database without mail jobs. Restore schema from migrations and import the decrypted records as JSON
+via jsonb_populate_recordset(null::ptc_private.enquiries, ...). Review pending deliveries, privacy deletions
+and CRM revisions before switching traffic. Do not restore test records as new prospects.
+
+## Optional Resend cutover
+
+Verify pixeltocloud.com as a sender with Resend before enabling it. Use the DNS records assigned by that provider.
+Keep existing inbound MX records. Add a sending-only API key limited to that domain as ptc_resend_key in
+Supabase Vault. Never expose it in this repository. This selects Resend for newly claimed leads only.
+The From address is leads@pixeltocloud.com. Existing retries stay pinned to their provider to avoid duplicates.
+Verify both the provider message reference and Gmail placement with a synthetic lead. To revert, remove
+the Vault entry and check pending Resend jobs. Never resend an uncertain delivery without checking first.

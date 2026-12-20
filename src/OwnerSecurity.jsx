@@ -12,6 +12,7 @@ export function OwnerLogin({client,enter}) {
   const [msg,set]=useState('')
   const [factor,challenge]=useState(null)
   const [reset,recover]=useState(false)
+  const [setup,register]=useState(false)
   async function finish(data) {
     const totp=data.user?.factors?.find(f=>f.factor_type==='totp' && f.status==='verified')
     if(totp){challenge(totp.id);set('Enter the code from your authenticator.')}
@@ -31,6 +32,15 @@ export function OwnerLogin({client,enter}) {
     const password=form.elements.password.value
     set('Checking…')
     try {
+      if(setup) {
+        if(email.toLowerCase()!=='pixeltocloud@gmail.com') return set('Use the designated business inbox.')
+        if(password!==form.elements.repeat.value) return set('Passwords must match.')
+        const {error}=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/leads/'}})
+        if(error) return set('Could not start setup. Check email delivery or try signing in.')
+        form.reset()
+        register(false)
+        return set('Check the business inbox for a confirmation message, then return here to sign in. If already registered, sign in or reset your password.')
+      }
       if(reset) {
         const result=await client.auth.verifyOtp({email,token:form.elements.token.value.trim(),type:'recovery'})
         if(result.error) throw result.error
@@ -66,10 +76,12 @@ export function OwnerLogin({client,enter}) {
       <label>Owner email<input name="email" type="email" autoComplete="username" required/></label>
       {reset && <><label>Email recovery code<input name="token" required/></label>
         <label>Authenticator code if enabled<input name="mfa" inputMode="numeric"/></label></>}
-      <label>{reset?'New password':'Password'}<input name="password" type="password" minLength={reset?12:1}
-        autoComplete={reset?'new-password':'current-password'} required/></label>
-      <button disabled={msg==='Checking…'}>{reset?'Set password':'Sign in'}</button>
-      <button type="button" onClick={request} disabled={msg==='Requesting code…'}>{reset?'Resend code':'Forgot password?'}</button>
+      <label>{reset||setup?'New password':'Password'}<input name="password" type="password" minLength={reset||setup?14:1}
+        autoComplete={reset||setup?'new-password':'current-password'} required/></label>
+      {setup && <label>Repeat new password<input name="repeat" type="password" autoComplete="new-password" required/></label>}
+      <button disabled={msg==='Checking…'}>{setup?'Send confirmation':reset?'Set password':'Sign in'}</button>
+      {!setup && <button type="button" onClick={request} disabled={msg==='Requesting code…'}>{reset?'Resend code':'Forgot password?'}</button>}
+      {!reset && <button type="button" onClick={e=>{e.currentTarget.form.reset();register(!setup);set('')}}>{setup?'Back to sign in':'First-time owner setup'}</button>}
       {reset && <button type="button" onClick={()=>location.reload()}>Cancel</button>}
     </form>}
     <p role="status">{msg}</p>

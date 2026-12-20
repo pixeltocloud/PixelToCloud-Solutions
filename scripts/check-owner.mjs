@@ -21,7 +21,7 @@ try {
     history:[{at:now,stage:'New',notes:'First note',amount:0,follow_up:null}]}
   const rows = [lead,{...lead,id:'two',stage:'Won',amount:500,created_at:'2022-01-01T00:00:00Z',
     fields:{name:'Two',email:'A@example.com',source:'Web'}}]
-  let update,added,mfa=false,verified=false
+  let signup,update,added,mfa=false,verified=false
   await page.setRequestInterception(true)
   page.on('request',r=>{
     if (r.url().startsWith(base) || r.url().startsWith('data:')) return r.continue()
@@ -31,6 +31,7 @@ try {
     let result
     if (path.endsWith('/token')) result={access_token:'mock',refresh_token:'mock',expires_in:3600,user:{id:'owner',factors:mfa?[{id:'factor',factor_type:'totp',status:'verified'}]:[]}}
     else if (path.endsWith('/owner_leads')) {assert.ok(!mfa || verified);result=rows}
+    else if(path.endsWith('/signup')) {signup=JSON.parse(r.postData()).email;result={id:'mock-owner'}}
     else if(path.endsWith('/recover')) result={}
     else if(path.endsWith('/challenge')) result={id:'challenge'}
     else if(path.endsWith('/verify')) {
@@ -119,6 +120,15 @@ try {
   await page.type('[name=email]','owner@example.com')
   await page.click('button[type=button]')
   await page.waitForSelector('[name=token]')
+  await page.reload()
+  await page.waitForSelector('[name=email]')
+  await page.click('form button:last-of-type')
+  await page.type('[name=email]','pixeltocloud@gmail.com')
+  await page.type('[name=password]','mock-only-password')
+  await page.type('[name=repeat]','mock-only-password')
+  await page.click('form button')
+  await page.waitForFunction(()=>document.body.innerText.includes('Check the business inbox'))
+  assert.equal(signup,'pixeltocloud@gmail.com')
   await page.reload()
   mfa=true
   await page.waitForSelector('[name=email]')
