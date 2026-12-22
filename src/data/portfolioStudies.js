@@ -440,6 +440,41 @@ export const portfolioStudies = [
     mockup: { url: 'sjentertainmentchoreography.com', kpis: [], footer: 'Live at sjentertainmentchoreography.com' },
     quote: null,
   },
+  {
+    slug: 'sugamseva',
+    title: 'Sugam Seva — eMitra Kendra service portal',
+    shortTitle: 'Sugam Seva',
+    tag: 'Government services',
+    client: 'Sugam Seva',
+    organization: 'Sugam Seva eMitra Kendra',
+    industry: 'eMitra and government services',
+    systemType: 'Customer portal and owner dashboard',
+    timeline: 'Live in production',
+    liveUrl: 'https://sugamseva.com',
+    listed: true,
+    featured: true,
+    techStack: ['Installable web app', 'Google Apps Script backend', 'UPI payment', 'Hindi and English'],
+    features: [
+      'Searchable service catalogue in Hindi and English, each service showing its fee and the documents it needs',
+      'The customer photographs documents on a phone, checks the filled form and signs it on screen',
+      'UPI payment, then tracking that shows milestone dates rather than a silent wait',
+      'Private chat with the shop, with email alerts, quick replies and an out-of-hours message',
+      'Visit booking with live slot availability, plus upcoming form last dates',
+      'Installs to the phone home screen and still opens from a cached catalogue on a slow connection',
+      'Owner dashboard for requests, chats, visits, services, fees and updates, open only to the shop’s Google account with a PIN',
+    ],
+    challenge:
+      'An eMitra Kendra runs on queues. Customers travel to the shop to hand over documents, come back to sign, and ring through the day to ask whether the form has gone in. Every one of those trips and calls takes the owner away from the counter, and the work itself is the same either way.',
+    built:
+      'A portal where the whole errand happens on a phone. The customer picks a service and sees what it costs and which documents it needs, photographs them, checks the filled form and signs it with a finger, pays by UPI and then follows the request by milestone dates. A private chat replaces the status calls, and a visit can be booked for the times someone does have to come in. The owner works from a dashboard holding requests, chats, visits, services, fees, updates and form last dates, reachable only from the shop’s Google account with a PIN that is stored hashed.',
+    outcome:
+      'Live at sugamseva.com in Hindi and English. Requests are kept in the shop’s own Google Sheet and documents in its private Drive folder, with documents removed 30 days after a request is completed.',
+    accent: '#7a1736',
+    coverImage: '/image/work/sugamseva.jpg',
+    visual: { type: 'portal', primary: '#7a1736', secondary: '#f7b230' },
+    mockup: { url: 'sugamseva.com', kpis: [], footer: 'Live at sugamseva.com' },
+    quote: null,
+  },
 ]
 
 export const clientStrip = [
@@ -457,4 +492,5 @@ export const clientStrip = [
   { name: 'Chemistry classes' },
   { name: 'Parcel tracker' },
   { name: 'Committee app' },
+  { name: 'Sugam Seva' },
 ]

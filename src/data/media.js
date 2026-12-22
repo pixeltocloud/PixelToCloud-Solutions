@@ -63,6 +63,7 @@ const studyPhotos = {
   'growthos': { src: '/image/work/growthos.jpg', alt: 'GrowthOS calendar with an approved post ready to publish' },
   'registerbiztax': { src: '/image/work/registerbiztax.jpg', alt: 'Home page of the RegisterBizTax chartered accountancy practice' },
   'sj-entertainment-choreography': { src: '/image/work/sj-entertainment.jpg', alt: 'Home page of SJ Entertainment Choreography' },
+  'sugamseva': { src: '/image/work/sugamseva.jpg', alt: 'Home page of the Sugam Seva eMitra Kendra portal' },
   'ajay-choudhary-chemistry': { src: '/image/work/ajay-choudhary-chemistry.jpg', alt: 'Home page of Ajay Choudhary chemistry classes' },
   'dr-geetanand-rao': {
     src: '/image/work/dr-geetanand-rao.jpg?v=3',

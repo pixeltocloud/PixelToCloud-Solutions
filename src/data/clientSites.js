@@ -89,4 +89,14 @@ export const clientSites = [
     description:
       'A chartered accountancy practice website with an interactive tax savings assessment, service pages for ITR filing, GST, incorporation and audit, tax calculators and a due-dates calendar.',
   },
+  {
+    id: 'sugamseva',
+    name: 'Sugam Seva',
+    category: 'Government services',
+    host: 'sugamseva.com',
+    url: 'https://sugamseva.com/',
+    image: '/image/work/sugamseva.jpg',
+    description:
+      'An eMitra Kendra portal in Hindi and English where customers photograph their documents, check and sign the filled government form on their phone, pay by UPI and follow the request, with a private chat to the shop and an owner dashboard for requests, visits, fees and form last dates.',
+  },
 ]
