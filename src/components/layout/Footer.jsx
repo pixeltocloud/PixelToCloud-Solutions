@@ -55,6 +55,7 @@ export default function Footer() {
           <h2>Company</h2>
           <ul>
             <li><Link to="/pricing">Pricing</Link></li>
+            <li><Link to="/#google-check">Free Google check</Link></li>
             <li><Link to="/celebrations">Celebrations</Link></li>
             <li><Link to="/work">Our work</Link></li>
             <li><Link to="/about">About</Link></li>
