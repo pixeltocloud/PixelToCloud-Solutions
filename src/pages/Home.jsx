@@ -117,7 +117,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="google-check" className="px-section is-mist" aria-labelledby="check-title">
+      <section id="google-check" tabIndex={-1} className="px-section is-mist" aria-labelledby="check-title">
         <div className="px-wrap px-hero-grid">
           <div className="px-head">
             <h2 id="check-title">Can customers find you on Google?</h2>

@@ -70,6 +70,7 @@ function scrollToHash(hash, attempt = 0) {
   if (!id) return
   const el = document.getElementById(id)
   if (el) {
+    if (el.hasAttribute('tabindex')) el.focus({ preventScroll: true })
     if (glideTo) glideTo(scrollTarget(el))
     else el.scrollIntoView({ behavior: motionBehavior(), block: 'start' })
     return

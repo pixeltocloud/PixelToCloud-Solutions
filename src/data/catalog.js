@@ -17,6 +17,10 @@ export const servicePages = [
       'Handover of the code, plus a 30-day warranty on a focused build.',
     ],
     engagement: `${websiteGuarantee} Larger redesigns are scheduled in milestones.`,
+    example: {
+      slug: 'dr-archit-joshi',
+      text: 'At Dr. Archit Joshi’s physiotherapy clinic in Alwar, patients can check clinic hours, explore treatments and request a visit online.',
+    },
     related: ['pixeltocloud-agency', 'saini-handicrafts', 'harish-renova'],
   },
   {
@@ -89,7 +93,11 @@ export const servicePages = [
       'Payment integration when you are ready to take money on the site.',
       'Analytics that show which pages lead to an order or an inquiry.',
     ],
-    engagement: 'Saini Handicrafts is a published store-style site with inquiries. A full cart is scoped as its own project.',
+    engagement: 'A full shopping cart is scoped as its own project.',
+    example: {
+      slug: 'shridaa-arts',
+      text: 'Shridaa Arts lets collectors preview artwork against different wall colours, shortlist pieces and enquire on WhatsApp.',
+    },
     related: ['saini-handicrafts'],
   },
   {

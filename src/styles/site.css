@@ -1411,6 +1411,14 @@ h1, h2, h3, h4 {
   color: var(--px-ink);
 }
 
+.px-example-link {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 4px;
+}
+
 .px-detail-photo {
   margin: 0;
   border-radius: var(--px-radius);

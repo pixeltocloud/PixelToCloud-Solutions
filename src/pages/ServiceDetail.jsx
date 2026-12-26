@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import Seo, { breadcrumb } from '../components/seo/Seo'
 import { brand } from '../config/brand'
 import { getService } from '../data/catalog'
-import { caseStudies } from '../data/caseStudies'
+import { caseStudies, publicProjects } from '../data/caseStudies'
 import { serviceMedia } from '../data/media'
 import { findOffering } from '../data/offerings'
 import { ContactBand, Price, WhatsAppIcon, whatsappHref } from '../components/site/px'
@@ -29,6 +29,7 @@ export default function ServiceDetail() {
   }
 
   const name = offering?.name || service.title
+  const example = service.example && publicProjects.find(study => study.slug === service.example.slug)
   const related = service.related
     .map((id) => caseStudies.find((item) => item.slug === id && item.listed !== false))
     .filter(Boolean)
@@ -87,11 +88,22 @@ export default function ServiceDetail() {
               </p>
             ) : null}
             <div className="px-actions">
+              {slug === 'google-business-profile' && (
+                <Link className="px-btn px-btn-primary" to="/#google-check">Get a free Google check</Link>
+              )}
               <a className="px-btn px-btn-whatsapp" href={whatsappHref(`Hi PixelToCloud, I would like a quote for ${name.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon /> Get a quote on WhatsApp
               </a>
               <Link className="px-btn px-btn-line" to="/pricing">All prices</Link>
             </div>
+            {example && (
+              <div className="px-fineprint">
+                {service.example.text}
+                <Link className="px-link px-example-link" to={`/work/${example.slug}`}>
+                  Read the {example.shortTitle} case study
+                </Link>
+              </div>
+            )}
           </div>
           {photo ? (
             <figure className="px-detail-photo">

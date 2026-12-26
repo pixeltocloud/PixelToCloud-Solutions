@@ -48,18 +48,24 @@ export default function Contact() {
     const form = event.currentTarget
     const data = new FormData(form)
     if (data.get('company_website')) return
+    const details = data.get('details').trim()
+    if (Array.from(details).length < 20) {
+      form.elements.details.setCustomValidity('Please describe your project in at least 20 characters, excluding leading and trailing spaces.')
+      form.elements.details.reportValidity()
+      return
+    }
     setStatus('loading')
     setMessage('')
     try {
       await submitInquiry({
-        name: data.get('name'),
+        name: data.get('name').trim(),
         email: data.get('email'),
         phone: data.get('phone') || '',
         projectType: data.get('projectType'),
         budget: data.get('budget'),
         timeline: data.get('timeline'),
-        country: data.get('country'),
-        message: data.get('details'),
+        country: data.get('country').trim(),
+        message: details,
         coupon: data.get('coupon') || 'None',
       })
       setStatus('success')
@@ -135,11 +141,11 @@ export default function Contact() {
               <div className="contact-form-grid">
                 <label>
                   <span>Name<RequiredMark /></span>
-                  <input name="name" required autoComplete="name" aria-required="true" />
+                  <input name="name" required pattern=".*\S.*" autoComplete="name" aria-required="true" />
                 </label>
                 <label>
                   <span>Email<RequiredMark /></span>
-                  <input name="email" type="email" required autoComplete="email" aria-required="true" />
+                  <input name="email" type="email" required pattern=".+@.+[.].+" autoComplete="email" aria-required="true" />
                 </label>
                 <label>
                   <span>Phone <OptionalMark /></span>
@@ -147,7 +153,7 @@ export default function Contact() {
                 </label>
                 <label>
                   <span>Country or time zone<RequiredMark /></span>
-                  <input name="country" required autoComplete="country-name" aria-required="true" />
+                  <input name="country" required pattern=".*\S.*" autoComplete="country-name" aria-required="true" />
                 </label>
                 <label>
                   <span>Project type<RequiredMark /></span>
@@ -157,16 +163,16 @@ export default function Contact() {
                   </select>
                 </label>
                 <label>
-                  <span>Budget range<RequiredMark /></span>
-                  <select name="budget" required defaultValue="" aria-required="true">
-                    <option value="" disabled>Choose a band</option>
+                  <span>Budget range <OptionalMark /></span>
+                  <select name="budget" defaultValue="">
+                    <option value="">Leave blank</option>
                     {budgetBandsByCurrency[currency].map((band) => <option key={band}>{band}</option>)}
                   </select>
                 </label>
                 <label>
-                  <span>Timeline<RequiredMark /></span>
-                  <select name="timeline" required defaultValue="" aria-required="true">
-                    <option value="" disabled>Choose one</option>
+                  <span>Timeline <OptionalMark /></span>
+                  <select name="timeline" defaultValue="">
+                    <option value="">Leave blank</option>
                     {timelines.map((item) => <option key={item}>{item}</option>)}
                   </select>
                 </label>
@@ -188,12 +194,13 @@ export default function Contact() {
               </div>
 
               <label className="contact-form-full">
-                <span>Project description<RequiredMark /></span>
+                <span>Project description<RequiredMark /> (at least 20 characters)</span>
                 <textarea
                   name="details"
                   required
                   aria-required="true"
                   minLength={20}
+                  onInput={(event) => event.currentTarget.setCustomValidity('')}
                   rows={5}
                   placeholder="What does your business do, what problem are you trying to solve, and what would a successful outcome look like?"
                 />

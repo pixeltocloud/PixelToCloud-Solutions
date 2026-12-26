@@ -74,8 +74,89 @@ try {
     await page.waitForSelector('.px-menu-toggle[aria-expanded=false]')
     const studies = await page.$$eval('.work-project-links a[href^="/work/"]', links => links.map(a => a.pathname))
     assert.deepEqual(studies.sort(), publicProjects.map(study => '/work/' + study.slug).sort())
+
+    for (const [route, slug] of [['services/ecommerce', 'shridaa-arts'], ['services/web-development', 'dr-archit-joshi'], ['clinics', 'dr-archit-joshi']]) {
+      await page.goto(base + route + '/')
+      const link = await page.waitForSelector(`.px-example-link[href="/work/${slug}"]`)
+      await fits('html')
+      assert.ok((await link.boundingBox()).height >= 44)
+      await link.focus()
+      await page.keyboard.press('Enter')
+      await page.waitForFunction(path => location.pathname === path, {}, '/work/' + slug)
+    }
+    await page.goto(base + 'services/google-business-profile/')
+    await page.waitForSelector('main a[href="/#google-check"]')
+    await fits('html')
+    await page.focus('main a[href="/#google-check"]')
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('#google-check:focus')
+    assert.ok(await page.$('#google-check input[name=consent]:required:not(:checked)'))
+    await page.$eval('#google-check form', form => {
+      const fields = form.elements
+      fields.name.value = 'Test'
+      fields.business.value = 'Example'
+      fields.city.value = 'Alwar'
+      fields.phone.value = '9876543210'
+      if (form.checkValidity() || !fields.consent.validity.valueMissing) throw Error('Expected consent to be required')
+      form.requestSubmit()
+    })
+    assert.equal(calls.length, 0)
+    await page.goto(base + 'contact/')
+    await page.waitForSelector('#project-inquiry form')
+    await fits('html')
+    await fits('#project-inquiry form')
   }
   await page.setViewport({ width: 360, height: 800 })
+  const contactForm = '#project-inquiry form'
+  for (const optional of ['', 'Not sure yet', 'specified']) {
+    await page.goto(base + 'contact/')
+    await page.waitForSelector(contactForm)
+    const before = calls.length
+    const choices = await page.$eval(contactForm, (form, choice) => {
+      const fields = form.elements
+      fields.name.value = '  Example  '
+      fields.country.value = 'India'
+      fields.projectType.selectedIndex = 1
+      for (const key of ['budget', 'timeline']) {
+        if (fields[key].required || fields[key].value) throw Error(key + ' should be optional and blank')
+        if (choice === 'specified') fields[key].selectedIndex = 1
+        else fields[key].value = choice
+        if (choice && !fields[key].value) throw Error('Missing choice for ' + key)
+      }
+      fields.email.value = 'sample@example.org'
+      fields.details.value = 'A project description with enough detail.'
+      if (!form.checkValidity()) throw Error('Expected valid project details')
+      for (const key of ['name', 'country']) {
+        const original = fields[key].value
+        fields[key].value = '   '
+        if (form.checkValidity()) throw Error('Accepted blank ' + key)
+        fields[key].value = original
+      }
+      fields.email.value = 'sample@example'
+      if (form.checkValidity()) throw Error('Accepted an incomplete email')
+      fields.email.value = 'sample@example.org'
+      fields.details.value = 'Short'.padEnd(30)
+      form.requestSubmit()
+      if (!fields.details.validity.customError) throw Error('Accepted a padded description')
+      return [fields.budget.value, fields.timeline.value]
+    }, optional)
+    assert.equal(calls.length, before)
+    await page.$eval(contactForm + ' textarea', el => { el.value = '' })
+    await page.type(contactForm + ' textarea', 'Please design a website for our shop.')
+    const send = () => click(contactForm + ' button[type=submit]')
+    await send()
+    await page.waitForSelector(contactForm + ' .contact-status.is-error')
+    await send()
+    await page.waitForSelector('#project-inquiry .px-form-success')
+    assert.equal(calls.length, before + 2)
+    assert.deepEqual(calls.at(-2), calls.at(-1))
+    const { p_page, p_fields } = calls.at(-1)
+    assert.equal(p_page, '/contact/')
+    assert.equal(p_fields.name, 'Example')
+    assert.equal(p_fields.email, 'sample@example.org')
+    assert.equal(p_fields.message, 'Please design a website for our shop.')
+    assert.deepEqual([p_fields.budget, p_fields.timeline], choices)
+  }
   await page.goto(base)
   await page.waitForSelector('#estimate')
   await fits('#estimate')

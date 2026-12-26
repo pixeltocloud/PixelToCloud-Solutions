@@ -52,7 +52,9 @@ export default function PricingTable({ names = {}, ctaHref = '/contact#project-i
       <p className="pricing-note">
         {carePlan.text} {formatPrice(carePlan.price[currency], currency)} a month.
         {' '}{websiteGuarantee} You own the code and domain.
-        {currency === 'INR' ? ' Prices exclude GST if applicable.' : ' Paid by card or bank transfer.'}
+        {' '}Larger builds follow separate schedules. For clients in India, 18% GST is added to the invoice.
+        {' '}Domain fees, paid themes and ad spend are separate, at cost.
+        {currency === 'USD' && ' Paid by card or bank transfer.'}
       </p>
     </div>
   )

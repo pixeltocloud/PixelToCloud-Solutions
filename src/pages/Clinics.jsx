@@ -117,7 +117,7 @@ export default function Clinics() {
         <div className="ag-wrap">
           <header className="ag-section-head">
             <p className="ag-kicker">How it works</p>
-            <h2 id="clinics-steps-title">From free check to live site in a week</h2>
+            <h2 id="clinics-steps-title">From the free check to launch</h2>
           </header>
           <ol className="ag-steps">
             {steps.map((step) => (
@@ -137,6 +137,9 @@ export default function Clinics() {
             <p className="ag-kicker">Packages</p>
             <h2 id="clinics-pricing-title">Clinic packages</h2>
             <p>One-time prices. Offices in Gurugram and Alwar; we work with clinics anywhere.</p>
+            <Link className="px-link px-example-link" to="/work/dr-archit-joshi">
+              See how Dr. Archit Joshi’s Alwar clinic handles appointment requests
+            </Link>
           </header>
           <PricingTable names={{ business: 'Clinic' }} />
           <p className="clinics-more">
