@@ -3,6 +3,7 @@ import Seo, { faqSchema } from '../components/seo/Seo'
 import { FaqList, CtaBand } from '../components/site/blocks'
 import { brand } from '../config/brand'
 import { faqGroups } from '../data/catalog'
+import { websiteGuarantee } from '../data/guarantee'
 
 export default function FaqPage() {
   return (
@@ -17,7 +18,7 @@ export default function FaqPage() {
         <div className="ag-wrap">
           <p className="ag-eye">FAQ</p>
           <h1 id="faq-title">Questions worth answering clearly.</h1>
-          <p className="ag-lead">Prices and dates below are for the offers we actually make. They are not a fixed fee for every project.</p>
+          <p className="ag-lead">{websiteGuarantee} Larger builds, applications and infrastructure work follow separate schedules. Confirm the launch date and refund terms in your written agreement.</p>
           <div className="ag-actions">
             <Link className="ag-btn ag-btn-light" to={brand.primaryHref}>{brand.primaryCta}</Link>
             <Link className="ag-btn ag-btn-ghost" to="/contact">Talk to us</Link>

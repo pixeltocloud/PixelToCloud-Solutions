@@ -95,7 +95,7 @@ export default function Home() {
                     <strong>{site.name}</strong>
                     <span>{site.host}</span>
                   <p>{site.description}</p>
-                  <Link className="px-link" to={`/work/${site.id}`}>View project</Link>
+                  <Link className="px-link" aria-label={`Read case study for ${site.name}`} to={`/work/${site.id}`}>Read case study</Link>
                   <a className="px-link" target="_blank" rel="noopener noreferrer" href={whatsappHref(`Hi PixelToCloud, I would like a website similar to ${site.name}. Can we discuss a quote?`)}>Request a similar site</a>
                 </figcaption>
               </figure>
@@ -149,9 +149,9 @@ export default function Home() {
           <div className="px-head-row">
             <div className="px-head">
               <h2 id="plans-title">Website packages</h2>
-              <p>Compare one-time costs and what each website includes. Custom software follows a separate quote and schedule.</p>
+              <p>One-time starting prices exclude GST and third-party costs. Ongoing hosting is optional and quoted separately. Custom software has its own quote and schedule.</p>
             </div>
-            <Link className="px-link" to="/pricing">All prices</Link><CurrencyToggle />
+            <Link className="px-link" to="/pricing">Prices and package terms</Link><CurrencyToggle />
           </div>
           <div className="px-plans">
             {packages.map((plan) => (

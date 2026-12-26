@@ -51,6 +51,7 @@ export const clientSites = [
   },
   {
     id: 'akns-cctv-hub',
+    studySlug: 'akns-cctv',
     name: 'AKNS CCTV Hub',
     category: 'Business & Security',
     host: 'aknscctvhub.com',

@@ -32,7 +32,7 @@ export default function Pricing() {
         <div className="px-wrap">
           <div className="px-head">
             <h2 id="web-plans">Website packages</h2>
-            <p>One-time price. {websiteGuarantee}</p>
+            <p>One-time starting prices exclude GST. For clients in India, 18% GST is added to the invoice. Domain fees, paid themes, ad spend, WhatsApp message charges and printing are separate, at cost.</p>
           </div>
           <div className="px-plans">
             {packages.map((plan) => (
@@ -51,6 +51,11 @@ export default function Pricing() {
                 </a>
               </div>
             ))}
+          </div>
+          <div className="px-package-terms">
+            <p><strong>Scope and revisions.</strong> Check the page list, features and number of revision rounds in your written quote. You review a preview before launch. New features after approval change the scope.</p>
+            <p><strong>Launch guarantee.</strong> {websiteGuarantee} Larger builds, applications and infrastructure work follow separate schedules.</p>
+            <p><strong>Hosting and support.</strong> A focused launch includes a 30-day warranty. Ongoing hosting, backups and fixes are optional and quoted separately. Confirm warranty coverage and any recurring costs before you agree.</p>
           </div>
         </div>
       </section>

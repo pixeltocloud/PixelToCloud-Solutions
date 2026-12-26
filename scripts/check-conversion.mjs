@@ -5,6 +5,7 @@ import puppeteer from 'puppeteer-core'
 import { Launcher } from 'chrome-launcher'
 import { packages, formatPrice } from '../src/data/pricing.js'
 import { monthlyPlans } from '../src/data/offerings.js'
+import { publicProjects } from '../src/data/caseStudies.js'
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
 const base = server.resolvedUrls.local[0]
@@ -41,6 +42,40 @@ try {
   const click = selector => page.$eval(selector, el => el.click())
   const events = () => page.evaluate(() => window.conversions)
   const fits = async selector => assert.ok(await page.$eval(selector, el => el.scrollWidth <= el.clientWidth + 1))
+  for (const width of [320, 375, 430, 510]) {
+    await page.setViewport({ width, height: 620, hasTouch: true, isMobile: true })
+    await page.goto(base)
+    await page.waitForSelector('.px-facts')
+    await page.evaluate(() => document.fonts.ready)
+    assert.ok(await page.evaluate(() => {
+      const chat = document.querySelector('.px-float').getBoundingClientRect()
+      return document.documentElement.scrollWidth <= innerWidth &&
+        [...document.querySelectorAll('.px-facts a')].every(link => {
+          const rect = link.getBoundingClientRect()
+          return rect.width >= 44 && rect.height >= 44 && rect.right < chat.left
+        })
+    }), 'Home links and WhatsApp at ' + width)
+    await page.tap('.px-menu-toggle')
+    await page.waitForSelector('.px-drawer summary:focus')
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('.px-drawer details[open]')
+    assert.ok(await page.evaluate(() => {
+      const targets = document.querySelectorAll('.px-menu-toggle, .px-drawer summary, .px-drawer a')
+      return [...targets].every(el => !el.offsetHeight || (el.offsetHeight >= 44 && el.offsetWidth >= 44)) &&
+        [...document.querySelectorAll('.px-drawer summary svg')].every(el => el.clientWidth <= 24)
+    }), 'Drawer targets at ' + width)
+    await page.keyboard.press('Tab')
+    assert.ok(await page.$('.px-drawer details a:focus'))
+    await page.keyboard.press('Escape')
+    await page.waitForSelector('.px-menu-toggle[aria-expanded=false]:focus')
+    await page.tap('.px-menu-toggle')
+    await page.tap('.px-drawer a[href="/work"]')
+    await page.waitForSelector('.work-project-links')
+    await page.waitForSelector('.px-menu-toggle[aria-expanded=false]')
+    const studies = await page.$$eval('.work-project-links a[href^="/work/"]', links => links.map(a => a.pathname))
+    assert.deepEqual(studies.sort(), publicProjects.map(study => '/work/' + study.slug).sort())
+  }
+  await page.setViewport({ width: 360, height: 800 })
   await page.goto(base)
   await page.waitForSelector('#estimate')
   await fits('#estimate')

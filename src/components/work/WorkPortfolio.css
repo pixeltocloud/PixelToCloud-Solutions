@@ -6,6 +6,7 @@
   border-top: 1px solid rgba(15, 23, 42, 0.1);
 }
 .work-project {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -18,7 +19,29 @@
   border-radius: 18px;
   box-shadow: 0 16px 40px rgba(7, 17, 31, 0.08);
 }
-.work-project:focus-visible {
+.work-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: auto;
+}
+.work-project-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* The live site remains clickable across the card, behind the study link. */
+.work-project-links a[target]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.work-project-links a:not([target]) {
+  position: relative;
+  z-index: 4;
+}
+.work-project:focus-within {
   outline: 2px solid #0284c7;
   outline-offset: 6px;
 }

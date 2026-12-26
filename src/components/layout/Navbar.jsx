@@ -28,6 +28,7 @@ export default function Navbar() {
   const { user } = useAuth()
   const location = useLocation()
   const headerRef = useRef(null)
+  const toggleRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -39,12 +40,25 @@ export default function Navbar() {
   useEffect(() => {
     setDrawer(false)
     setMega(false)
-  }, [location.pathname])
+  }, [location.key])
 
   useEffect(() => {
-    document.body.style.overflow = drawer ? 'hidden' : ''
+    if (!drawer) return
+    const desktop = window.matchMedia('(min-width: 1040px)')
+    const closeOnDesktop = () => {
+      if (desktop.matches) setDrawer(false)
+    }
+    const header = headerRef.current
+    const background = [...header.parentElement.children].filter(el => el !== header && !el.inert)
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    background.forEach(el => { el.inert = true })
+    header.querySelector('summary')?.focus()
+    desktop.addEventListener('change', closeOnDesktop)
     return () => {
-      document.body.style.overflow = ''
+      desktop.removeEventListener('change', closeOnDesktop)
+      background.forEach(el => { el.inert = false })
+      document.body.style.overflow = overflow
     }
   }, [drawer])
 
@@ -65,7 +79,13 @@ export default function Navbar() {
   }, [mega])
 
   return (
-    <header ref={headerRef} className={`px-header${scrolled || mega ? ' is-scrolled' : ''}`}>
+    <header ref={headerRef} className={`px-header${scrolled || mega ? ' is-scrolled' : ''}`}
+      onKeyDown={(event) => {
+        if (drawer && event.key === 'Escape') {
+          setDrawer(false)
+          toggleRef.current.focus()
+        }
+      }}>
       <a className="sr-only" href="#main-content">Skip to content</a>
       <div className="px-wrap px-header-inner">
         <Link to="/" className="px-brand" aria-label="PixelToCloud home">
@@ -92,6 +112,7 @@ export default function Navbar() {
         <button
           type="button"
           className="px-menu-toggle"
+          ref={toggleRef}
           aria-expanded={drawer}
           aria-controls="px-drawer"
           aria-label={drawer ? 'Close menu' : 'Open menu'}

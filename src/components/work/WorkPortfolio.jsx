@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import Reveal from '../ui/Reveal'
+import { publicProjects } from '../../data/caseStudies'
 import { clientSites } from '../../data/clientSites'
 import './WorkPortfolio.css'
 
@@ -15,14 +17,10 @@ function padIndex(n) {
 }
 
 function WorkProject({ site, index, total, variant = 'support', delay = 0 }) {
+  const study = publicProjects.find(project => project.slug === (site.studySlug || site.id))
   return (
     <Reveal className={`work-project-reveal work-project-reveal--${variant}`} delay={delay}>
-      <a
-        className={`work-project work-project--${variant}`}
-        href={site.url}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <article className={`work-project work-project--${variant}`}>
         <div className="work-project-media">
           <img
             src={site.image}
@@ -41,9 +39,18 @@ function WorkProject({ site, index, total, variant = 'support', delay = 0 }) {
           </div>
           <h3>{site.name}</h3>
           <p>{site.description}</p>
-          <span className="sr-only">Opens in a new tab.</span>
+          <div className="work-project-links">
+            {study && (
+              <Link className="px-link" to={`/work/${study.slug}`}>
+                Read case study<span className="sr-only"> for {site.name}</span>
+              </Link>
+            )}
+            <a className="px-link" href={site.url} target="_blank" rel="noopener noreferrer">
+              Visit website<span className="sr-only"> for {site.name} (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
-      </a>
+      </article>
     </Reveal>
   )
 }

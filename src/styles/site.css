@@ -354,6 +354,7 @@ h1, h2, h3, h4 {
 }
 
 .px-menu-toggle {
+  flex: none;
   width: 44px;
   height: 44px;
   border: 1px solid var(--px-line);
@@ -465,6 +466,16 @@ h1, h2, h3, h4 {
   display: none;
 }
 
+.px-drawer summary svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.px-drawer details[open] summary svg {
+  transform: rotate(180deg);
+}
+
 .px-drawer details ul {
   list-style: none;
   margin: 0 0 12px;
@@ -472,6 +483,7 @@ h1, h2, h3, h4 {
 }
 
 .px-drawer details li a {
+  min-height: 44px;
   display: block;
   padding: 10px 0 10px 12px;
   color: var(--px-ink-2);
@@ -550,6 +562,28 @@ h1, h2, h3, h4 {
   border-radius: 2px;
   background: var(--px-marigold);
   flex: none;
+}
+
+@media (width < 1040px) {
+  .px-facts {
+    /* Keep the 56px chat shortcut and its 16px inset clear while scrolling. */
+    padding-right: 72px;
+    gap: 4px;
+  }
+
+  .px-facts li {
+    display: grid;
+    grid-template-columns: 8px 1fr;
+    row-gap: 0;
+  }
+
+  .px-facts .px-link {
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    justify-self: start;
+  }
 }
 
 .px-needs {
@@ -806,6 +840,19 @@ h1, h2, h3, h4 {
 }
 
 /* ---------- Pricing table ---------- */
+
+.px-package-terms {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  max-width: 48rem;
+  color: var(--px-ink-2);
+  line-height: 1.6;
+}
+
+.px-package-terms p {
+  margin: 0;
+}
 
 .px-plans {
   display: grid;
