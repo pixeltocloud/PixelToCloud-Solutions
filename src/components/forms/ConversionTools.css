@@ -35,7 +35,8 @@
 }
 .conversion .conversion-check { display: flex; align-items: center; gap: .6rem; cursor: pointer; min-height: 44px; }
 .conversion input[type=checkbox] { width: 1.2rem; height: 1.2rem; flex: none; }
-.conversion button { width: auto; cursor: pointer; }
+.conversion button { cursor: pointer; }
+.conversion .conversion-row button { width: auto; min-width: 5rem; color: var(--px-indigo); font-weight: 600; }
 .conversion button[type=submit], .conversion output { background: #143753; color: white; margin-top: 1rem; padding: .8rem 1rem; border-radius: .7rem; }
 .conversion :focus-visible { outline: 3px solid #1559bd; outline-offset: 3px; }
 .conversion [data-status=error] { color: #992626; }

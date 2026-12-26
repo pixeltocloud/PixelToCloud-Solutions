@@ -47,12 +47,27 @@ try {
     await page.goto(base)
     await page.waitForSelector('.px-facts')
     await page.evaluate(() => document.fonts.ready)
+    await page.focus('.px-header a[href="#main-content"]')
+    assert.ok(await page.$eval('.px-header a:focus', link => link.offsetWidth > 44))
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('main:focus')
+    await page.keyboard.press('Tab')
+    assert.ok(await page.$('.px-hero a[href="#google-check"]:focus'))
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('#google-check:focus')
+    await page.goto(base)
+    await page.waitForSelector('.px-facts')
+    await page.evaluate(() => document.fonts.ready)
     assert.ok(await page.evaluate(() => {
-      const chat = document.querySelector('.px-float').getBoundingClientRect()
+      const chat = document.querySelector('.px-mobile-chat').getBoundingClientRect()
+      const menu = document.querySelector('.px-menu-toggle').getBoundingClientRect()
+      const brand = document.querySelector('.px-header .px-brand').getBoundingClientRect()
       return document.documentElement.scrollWidth <= innerWidth &&
+        chat.width >= 44 && chat.height >= 44 && brand.right < chat.left && chat.right < menu.left &&
+        chat.bottom <= document.querySelector('.px-header').getBoundingClientRect().bottom &&
         [...document.querySelectorAll('.px-facts a')].every(link => {
           const rect = link.getBoundingClientRect()
-          return rect.width >= 44 && rect.height >= 44 && rect.right < chat.left
+          return rect.width >= 44 && rect.height >= 44 && rect.top > chat.bottom
         })
     }), 'Home links and WhatsApp at ' + width)
     await page.tap('.px-menu-toggle')

@@ -155,7 +155,7 @@ export default function Contact() {
                   <span>Country or time zone<RequiredMark /></span>
                   <input name="country" required pattern=".*\S.*" autoComplete="country-name" aria-required="true" />
                 </label>
-                <label>
+                <label className="contact-form-full">
                   <span>Project type<RequiredMark /></span>
                   <select name="projectType" required defaultValue="" aria-required="true">
                     <option value="" disabled>Choose one</option>

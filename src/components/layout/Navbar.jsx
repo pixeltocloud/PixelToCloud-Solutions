@@ -21,7 +21,7 @@ const pages = [
 
 const chatLink = whatsappHref('Hi PixelToCloud, I visited your website and would like to discuss my requirement.')
 
-export default function Navbar() {
+export default function Navbar({ showMobileChat }) {
   const [drawer, setDrawer] = useState(false)
   const [mega, setMega] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -109,6 +109,11 @@ export default function Navbar() {
           </a>
         </div>
 
+        {showMobileChat && (
+          <a className="px-mobile-chat" href={whatsappHref('Hi PixelToCloud, I would like to discuss my requirement.')} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+            <WhatsAppIcon />
+          </a>
+        )}
         <button
           type="button"
           className="px-menu-toggle"

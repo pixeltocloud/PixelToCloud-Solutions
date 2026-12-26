@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect } from 'react'
 import { ThemeProvider } from './context/ThemeContext'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
-import { WhatsAppIcon, whatsappHref } from './components/site/px'
 import RequireAuth from './components/auth/RequireAuth'
 import Seo from './components/seo/Seo'
 import Analytics from './components/seo/Analytics'
@@ -90,6 +89,7 @@ function SmoothAnchors() {
       const el = document.getElementById(hash.slice(1))
       if (!el) return
       event.preventDefault()
+      if (el.hasAttribute('tabindex')) el.focus({ preventScroll: true })
       if (glideTo) glideTo(scrollTarget(el))
       else el.scrollIntoView({ behavior: motionBehavior(), block: 'start' })
       history.pushState(null, '', hash)
@@ -133,11 +133,8 @@ function AppShell() {
       <ScrollManager />
       <SmoothAnchors />
       <Analytics />
-      {quiet ? null : <Navbar />}
-      {quiet || portal ? null : (
-        <a className="px-float" href={whatsappHref('Hi PixelToCloud, I would like to discuss my requirement.')} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><WhatsAppIcon /></a>
-      )}
-      <main id="main-content" className={`site-main${quiet ? ' is-quiet' : ''}`}>
+      {quiet ? null : <Navbar showMobileChat={!portal} />}
+      <main id="main-content" tabIndex={-1} className={`site-main${quiet ? ' is-quiet' : ''}`}>
         <Suspense fallback={<RouteFallback />}>
           <div key={location.pathname} className="page-enter">
           <Routes>

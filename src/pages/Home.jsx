@@ -53,19 +53,20 @@ export default function Home() {
                 <WhatsAppIcon /> Get a quote on WhatsApp
               </a>
             </div>
-            <ul className="px-facts">
-              <li><Link className="px-link" to="/pricing">Websites from ₹9,999</Link></li>
-              <li>{websiteGuarantee} <Link className="px-link" to="/faq">See details</Link></li>
-              <li>You own the website and the domain</li>
-            </ul>
           </div>
+
+          <ul className="px-facts">
+            <li><Link className="px-link" to="/pricing">Websites from ₹9,999</Link></li>
+            <li><span>{websiteGuarantee}</span> <Link className="px-link" to="/faq" aria-label="See details of the website guarantee">See details</Link></li>
+            <li>You own the website and the domain</li>
+          </ul>
 
           <nav className="px-needs" aria-labelledby="needs-title">
             <h2 id="needs-title">What do you need help with?</h2>
             <ul>
               {paths.map(([label, to]) => (
                 <li key={label}>
-                  <Link to={to}><span>{label}</span><span>See how</span></Link>
+                  <Link to={to}><span>{label}</span><span aria-hidden="true">→</span></Link>
                 </li>
               ))}
             </ul>
@@ -83,7 +84,7 @@ export default function Home() {
             </div>
             <Link className="px-link" to="/work">All our work</Link>
           </div>
-          <div className="px-work">
+          <div className="px-work px-client-work">
             {featuredWork.map((site) => (
               <figure key={site.id}>
                 <a href={site.url} target="_blank" rel="noopener noreferrer">
@@ -92,11 +93,13 @@ export default function Home() {
                   </div>
                 </a>
                 <figcaption>
-                    <strong>{site.name}</strong>
-                    <span>{site.host}</span>
+                  <strong>{site.name}</strong>
+                  <span>{site.host}</span>
                   <p>{site.description}</p>
-                  <Link className="px-link" aria-label={`Read case study for ${site.name}`} to={`/work/${site.id}`}>Read case study</Link>
-                  <a className="px-link" target="_blank" rel="noopener noreferrer" href={whatsappHref(`Hi PixelToCloud, I would like a website similar to ${site.name}. Can we discuss a quote?`)}>Request a similar site</a>
+                  <div className="px-project-actions">
+                    <Link className="px-link" aria-label={`Read case study for ${site.name}`} to={`/work/${site.id}`}>Read case study</Link>
+                    <a className="px-link" aria-label={`Request a similar site to ${site.name} on WhatsApp`} target="_blank" rel="noopener noreferrer" href={whatsappHref(`Hi PixelToCloud, I would like a website similar to ${site.name}. Can we discuss a quote?`)}>Request a similar site</a>
+                  </div>
                 </figcaption>
               </figure>
             ))}
